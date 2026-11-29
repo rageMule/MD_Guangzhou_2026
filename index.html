@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古今羊城 · 广州 MD 2026 × OWCS 总决赛交通攻略</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">INGRESS MISSION DAY GUANGZHOU 2026 × OWCS WORLD FINALS</div>
+          <h1 class="hero-title">古今羊城 · 广州 MD 2026 × OWCS 总决赛交通攻略</h1>
+          <p class="hero-subtitle">高德地图（GCJ-02）精准坐标 · 补全任务间地铁/单车/步行/打车转场指引 · 含机场往返与守望先锋赛场衔接</p>
+          <div class="hero-meta">
+            <span class="meta-pill">📅 2026.12.06 (周日)</span>
+            <span class="meta-pill">🗺️ 24 官方任务 · 144 Portal</span>
+            <span class="meta-pill">🎮 广州体育馆 1 号馆（Day 5）</span>
+            <span class="meta-pill">✈️ 周五晚/周六凌晨落地 → 周日 22:00 返程</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="big">6 / 24 拿牌</div>
+          <div class="small">22 个任务支持 24h 夜刷<br />2 号线贯穿「老城 ⇄ 体育馆」</div>
+        </div>
+      </div>
+
+      <div class="drawer-row">
+        <details class="info-drawer">
+          <summary>📌 活动规则、线下签到与周六沙园 IFS（点此展开）</summary>
+          <div class="drawer-body">
+            <ul>
+              <li><strong>奖牌门槛</strong>：2026.12.06 当天在 Ingress Scanner 内完成 <strong>任意 6 个</strong> 官方任务即可获得 Mission Day 奖牌（全城 12 历史风韵 + 12 现代风尚，搜索 <code>MD 2026: 广州，...</code>）。</li>
+              <li><strong>线下签到 & 周边领取</strong>：<strong>PENTA Coffee（T.I.T 文创园店）</strong>，海珠区工业大道北 132 号之二十一栋（8号线/广佛线 <strong>沙园站</strong>）。第一批：12/5（周六）14:00–18:00；第二批：12/6（周日）11:00–18:00（支持凭付款截图+Agent ID代领）。</li>
+              <li><strong>周六 Ingress First Saturday（12/5）</strong>：沙园站周边同步举办，包含 6 任务 1.3 km 纪念牌「Shayuan Memory 2612」，周六下午拿周边顺路即可刷完。</li>
+            </ul>
+          </div>
+        </details>
+        <details class="info-drawer">
+          <summary>🚇 本攻略使用说明与 2026 机场/赛场要点</summary>
+          <div class="drawer-body">
+            <ul>
+              <li><strong>解决“缺转场”痛点</strong>：每个任务之间均有独立的 <strong>交通转场卡片</strong>（地铁线路/站数/出口/单车/步行/打车费用与耗时），并附带 <strong>高德地图起终点一键导航</strong>（公交、骑行、步行、驾车）。</li>
+              <li><strong>2026 白云机场提示</strong>：T2 航站楼直通 3 号线机场北站（末班 23:15）；2026 年起原 T1 大批航司已转至 <strong>T3 航站楼（白云机场东站）</strong>，T3 暂无直达地铁（仅城际或高增站接驳），赶飞机/深夜落地建议直接高德打车。</li>
+              <li><strong>进度自动保存</strong>：勾选 Portal 或任务完成状态会自动缓存在本地浏览器 <code>localStorage</code>。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <!-- Critical OWCS vs Flight Alert -->
+    <div class="redline-banner">
+      <div>
+        <strong>⚠️ 致命时间冲突预警（必看）：</strong>
+        OWCS 12月6日 Day 5 中午 12:00/12:30 开赛，压轴 <strong>Grand Final（七局四胜 FT4）约 19:00 开打</strong>（通常打到 20:30–21:00）！你 <strong>22:00 白云机场起飞</strong>（约 21:15 截载），因此 <strong>19:45 是最晚硬离场红线</strong>——提前在白云公园站寄存行李，19:45 起身取箱直接打车走机场高速！
+      </div>
+      <div class="redline-actions">
+        <button class="btn btn-coral btn-sm" id="btn-focus-gym-airport">📍 地图查看 体育馆→机场线</button>
+        <button class="btn btn-sm" id="btn-jump-timeline">📅 看完整周末时刻表</button>
+      </div>
+    </div>
+
+    <!-- Route Tabs -->
+    <nav class="tabs-bar" id="tabs-bar" aria-label="路线方案切换"></nav>
+
+    <!-- Progress Strip -->
+    <section class="progress-strip" id="progress-strip">
+      <div class="progress-header">
+        <span id="progress-text">当前路线进度：0 / 6 任务 · 0 / 36 Portal</span>
+        <span id="global-medal-status">🏅 距离 MD 奖牌还差 6 个任务（全城总计完成 0/24）</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Route Summary -->
+    <section class="summary-panel" id="summary-panel"></section>
+
+    <!-- Interactive Map Panel -->
+    <section class="map-panel" id="map-panel">
+      <div class="map-header">
+        <h2>🗺️ 高德地图（GCJ-02 实景路网）· 路线与交通转场图</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm" id="btn-locate">◎ 定位到我</button>
+          <button class="btn btn-sm" id="btn-fit-route">⤢ 适配当前路线</button>
+        </div>
+      </div>
+
+      <div class="map-controls">
+        <label class="map-toggle">
+          <input type="checkbox" id="chk-show-portals" checked />
+          显示路线内 Portal 点位
+        </label>
+        <label class="map-toggle">
+          <input type="checkbox" id="chk-show-transfers" checked />
+          显示交通转场连线
+        </label>
+        <label class="map-toggle">
+          <input type="checkbox" id="chk-show-venues" checked />
+          显示关键枢纽（机场/体育馆/签到点）
+        </label>
+        <label class="map-toggle" id="wrap-night-filter" style="display:none;">
+          <input type="checkbox" id="chk-night-only" />
+          🌙 仅高亮 24h 可夜刷任务 (22/24)
+        </label>
+      </div>
+
+      <div id="gz-map"></div>
+
+      <div class="map-legend">
+        <span class="legend-item"><span class="line-swatch line-metro"></span>🚇 地铁接驳</span>
+        <span class="legend-item"><span class="line-swatch line-bike"></span>🚲 共享单车</span>
+        <span class="legend-item"><span class="line-swatch line-walk"></span>🚶 步行连接</span>
+        <span class="legend-item"><span class="line-swatch line-taxi"></span>🚕 打车/机场高速</span>
+        <span class="legend-item"><span class="line-swatch line-portal"></span>任务内 Portal 连线</span>
+      </div>
+    </section>
+
+    <!-- Checklist Toolbar -->
+    <div class="toolbar" id="checklist-toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-sm" id="btn-expand-all">展开全部任务</button>
+        <button class="btn btn-sm" id="btn-collapse-all">收起全部任务</button>
+        <button class="btn btn-sm" id="btn-print">🖨️ 打印 / 存为 PDF</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="btn btn-sm" id="btn-reset-progress">🗑️ 清除完成记录</button>
+      </div>
+    </div>
+
+    <!-- Main Dynamic Flow -->
+    <main id="route-content"></main>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div><strong>资料核对与本地实用提示：</strong>高德底图采用 GCJ-02 坐标，所有任务 Portal 均保留「高德点位（GCJ-02）」与「Ingress Intel（WGS-84）」双链接；部分景区内部禁骑共享单车，请留意每段转场卡的禁骑提醒。</div>
+      <div class="footer-links">
+        <a href="https://gzmd.boki.one/" target="_blank" rel="noopener">广州 MD 官网 gzmd.boki.one ↗</a>
+        <a href="https://gzmd.boki.one/map.html" target="_blank" rel="noopener">官方互动地图 ↗</a>
+        <a href="https://gzmd.boki.one/shops.html" target="_blank" rel="noopener">503 家老广美食指南 ↗</a>
+        <a href="https://surl.amap.com/CsFEkdUQ6hE" target="_blank" rel="noopener">官方高德点位合集 ↗</a>
+        <a href="https://www.google.com/maps/d/u/0/view?mid=1RnHmkGn6-j7n-jO4w8vLRRngPvoRQRY" target="_blank" rel="noopener">Google My Maps ↗</a>
+        <a href="https://bannergress.com/banner/shayuan-memory-2612-0b6d" target="_blank" rel="noopener">周六沙园 IFS Banner ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
