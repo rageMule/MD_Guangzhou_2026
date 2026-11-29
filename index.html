@@ -105,10 +105,31 @@
           <input type="checkbox" id="chk-show-venues" checked />
           显示关键枢纽（机场/体育馆/签到点）
         </label>
+        <label class="map-toggle map-toggle-food">
+          <input type="checkbox" id="chk-show-shops" checked />
+          🍜 显示老广美食 (503)
+        </label>
         <label class="map-toggle" id="wrap-night-filter" style="display:none;">
           <input type="checkbox" id="chk-night-only" />
           🌙 仅高亮 24h 可夜刷任务 (22/24)
         </label>
+      </div>
+
+      <div class="shop-filter-bar" id="shop-filter-bar">
+        <span class="shop-filter-label">🍜 美食筛选：</span>
+        <button class="shop-cat-btn active" data-shop-cat="ALL" type="button">全部</button>
+        <button class="shop-cat-btn" data-shop-cat="粤菜" type="button">粤菜</button>
+        <button class="shop-cat-btn" data-shop-cat="小吃快餐" type="button">小吃快餐</button>
+        <button class="shop-cat-btn" data-shop-cat="甜品糖水" type="button">甜品糖水</button>
+        <button class="shop-cat-btn" data-shop-cat="面粥粉面" type="button">面粥粉面</button>
+        <button class="shop-cat-btn" data-shop-cat="火锅烧烤" type="button">火锅烧烤</button>
+        <button class="shop-cat-btn" data-shop-cat="咖啡" type="button">咖啡</button>
+        <button class="shop-cat-btn" data-shop-cat="OTHER" type="button">其他</button>
+        <label class="shop-highscore-toggle">
+          <input type="checkbox" id="chk-shop-highscore" />
+          ⭐ 4.5分+
+        </label>
+        <span class="shop-count-badge" id="shop-count-badge">当前显示 503 家</span>
       </div>
 
       <div id="gz-map"></div>
@@ -119,6 +140,7 @@
         <span class="legend-item"><span class="line-swatch line-walk"></span>🚶 步行连接</span>
         <span class="legend-item"><span class="line-swatch line-taxi"></span>🚕 打车/机场高速</span>
         <span class="legend-item"><span class="line-swatch line-portal"></span>任务内 Portal 连线</span>
+        <span class="legend-item"><span class="dot-food"></span>🍜 老广美食 (点击看人均/营业时间/大众点评)</span>
       </div>
     </section>
 
@@ -153,6 +175,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="data.js"></script>
+  <script src="shops.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

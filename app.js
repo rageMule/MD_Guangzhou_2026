@@ -25,6 +25,9 @@
     showPortals: true,
     showTransfers: true,
     showVenues: true,
+    showShops: true,
+    shopCat: "ALL",
+    shopHighScoreOnly: false,
     nightOnly: false
   };
 
@@ -32,6 +35,8 @@
   let layerMissions = null;
   let layerTransfers = null;
   let layerVenues = null;
+  let layerShops = null;
+  let shopsRenderer = null;
   let layerUserLoc = null;
   let activeRouteBounds = null;
 
@@ -239,10 +244,102 @@
 
     L.control.scale({ imperial: false }).addTo(map);
 
+    map.createPane("shopsPane");
+    map.getPane("shopsPane").style.zIndex = 380;
+    shopsRenderer = L.canvas({ pane: "shopsPane", padding: 0.5 });
+
+    layerShops = L.layerGroup().addTo(map);
     layerTransfers = L.layerGroup().addTo(map);
     layerMissions = L.layerGroup().addTo(map);
     layerVenues = L.layerGroup().addTo(map);
     layerUserLoc = L.layerGroup().addTo(map);
+  }
+
+  const MAIN_SHOP_CATS = new Set(["粤菜", "小吃快餐", "甜品糖水", "面粥粉面", "火锅烧烤", "咖啡"]);
+
+  function buildShopPopupHtml(s) {
+    const badges = ['<span class="shop-popup-pill">' + escapeHtml(s.cat) + "</span>"];
+    if (s.score) badges.push('<span class="shop-popup-pill">⭐ ' + escapeHtml(s.score) + "</span>");
+    if (s.price) badges.push('<span class="shop-popup-pill">' + escapeHtml(s.price) + "</span>");
+
+    let meta = "";
+    if (s.addr) meta += "<div>📍 " + escapeHtml(s.addr) + "</div>";
+    if (s.hours) meta += "<div>🕒 " + escapeHtml(s.hours) + "</div>";
+    if (s.note) meta += "<div>📝 " + escapeHtml(s.note) + "</div>";
+
+    let links =
+      '<a class="btn btn-sm" href="' +
+      amapMarkerUrl(s.gcj[0], s.gcj[1], s.n) +
+      '" target="_blank" rel="noopener">高德导航 ↗</a>';
+    if (s.dp) {
+      links +=
+        '<a class="btn btn-sm" href="' +
+        escapeHtml(s.dp) +
+        '" target="_blank" rel="noopener">大众点评 ↗</a>';
+    }
+
+    return (
+      '<div class="shop-popup">' +
+      '<div class="shop-popup-title">🍜 ' +
+      escapeHtml(s.n) +
+      "</div>" +
+      '<div class="shop-popup-badges">' +
+      badges.join("") +
+      "</div>" +
+      '<div class="shop-popup-meta">' +
+      meta +
+      "</div>" +
+      '<div class="shop-popup-links">' +
+      links +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderShops() {
+    if (!map || !layerShops) return;
+    layerShops.clearLayers();
+
+    const filterBar = document.getElementById("shop-filter-bar");
+    if (filterBar) {
+      if (state.showShops) filterBar.removeAttribute("hidden");
+      else filterBar.setAttribute("hidden", "");
+    }
+
+    if (!state.showShops) return;
+
+    const shops = Array.isArray(window.GZMD_SHOPS) ? window.GZMD_SHOPS : [];
+    let visibleCount = 0;
+
+    shops.forEach((s) => {
+      if (state.shopCat === "OTHER") {
+        if (MAIN_SHOP_CATS.has(s.cat)) return;
+      } else if (state.shopCat !== "ALL" && s.cat !== state.shopCat) {
+        return;
+      }
+      if (state.shopHighScoreOnly && (!s.score || Number(s.score) < 4.5)) {
+        return;
+      }
+
+      visibleCount++;
+      const isTop = s.score && Number(s.score) >= 4.6;
+      const marker = L.circleMarker(s.gcj, {
+        pane: "shopsPane",
+        renderer: shopsRenderer,
+        radius: isTop ? 5 : 4.2,
+        color: "#ffffff",
+        weight: 1.2,
+        fillColor: isTop ? "#ea580c" : "#f97316",
+        fillOpacity: 0.85
+      }).addTo(layerShops);
+
+      marker.bindPopup(() => buildShopPopupHtml(s));
+    });
+
+    const badge = document.getElementById("shop-count-badge");
+    if (badge) {
+      badge.textContent = "当前显示 " + visibleCount + " 家";
+    }
   }
 
   function renderMap() {
@@ -1053,6 +1150,22 @@
       state.showVenues = e.target.checked;
       renderMap();
     });
+    document.getElementById("chk-show-shops").addEventListener("change", (e) => {
+      state.showShops = e.target.checked;
+      renderShops();
+    });
+    document.querySelectorAll(".shop-cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.shopCat = btn.getAttribute("data-shop-cat");
+        document.querySelectorAll(".shop-cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderShops();
+      });
+    });
+    document.getElementById("chk-shop-highscore").addEventListener("change", (e) => {
+      state.shopHighScoreOnly = e.target.checked;
+      renderShops();
+    });
     document.getElementById("chk-night-only").addEventListener("change", (e) => {
       state.nightOnly = e.target.checked;
       renderAll(false);
@@ -1128,6 +1241,7 @@
     state.expandedCards["step-0"] = true;
     initMap();
     wireControls();
+    renderShops();
     renderAll(true);
   });
 })();
