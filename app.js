@@ -19,7 +19,7 @@
   };
 
   let state = {
-    activeTab: "night6_owcs",
+    activeTab: "full24_atlas",
     checkedPortals: {}, // key: "01-0" .. "24-5" => boolean
     expandedCards: {}, // key: "step-0" => boolean
     showPortals: true,
@@ -154,9 +154,6 @@
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed.checkedPortals === "object") {
         state.checkedPortals = parsed.checkedPortals;
-      }
-      if (parsed && parsed.activeTab && DATA.ROUTES[parsed.activeTab]) {
-        state.activeTab = parsed.activeTab;
       }
     } catch (e) {
       // Ignore storage errors
@@ -1128,7 +1125,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     loadProgress();
     // Expand first mission by default for immediate discoverability
-    state.expandedCards["step-2"] = true;
+    state.expandedCards["step-0"] = true;
     initMap();
     wireControls();
     renderAll(true);
