@@ -41,6 +41,24 @@
   let activeRouteBounds = null;
 
   // --- Coordinate & URL Helpers ---
+  function haversineMeters(a, b) {
+    const R = 6371000;
+    const lat1 = (a[0] * Math.PI) / 180;
+    const lat2 = (b[0] * Math.PI) / 180;
+    const dLat = lat2 - lat1;
+    const dLng = ((b[1] - a[1]) * Math.PI) / 180;
+    const h =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+  }
+
+  function getMetroLineColor(lineId) {
+    const ml = DATA.METRO_LINES && DATA.METRO_LINES[lineId];
+    if (!ml) return "#00629B";
+    return ml.color === "#F3D03E" ? "#CA8A04" : ml.color;
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -463,8 +481,11 @@
       }
     });
 
-    // 2. Render inter-step Transit Transfer Polylines
+    // 2. Render inter-step Transit Transfer Polylines (with 3-part Metro Exit connectors)
     if (state.showTransfers) {
+      const shownExits = {};
+      const VENUE_OVERLAP_EXITS = new Set(["baiyunpark_c", "jiahewanggang", "airportnorth"]);
+
       for (let i = 0; i < stepsForMap.length - 1; i++) {
         const curr = stepsForMap[i];
         const next = stepsForMap[i + 1];
@@ -473,43 +494,147 @@
 
         const fromPt = getStepAnchorGcj(curr, true);
         const toPt = getStepAnchorGcj(next, false);
-        const polyPts = [fromPt];
-        if (Array.isArray(tr.waypoints)) {
-          tr.waypoints.forEach((wpId) => {
-            if (DATA.VENUES[wpId]) {
-              polyPts.push(DATA.VENUES[wpId].gcj);
-              boundsPoints.push(DATA.VENUES[wpId].gcj);
-            }
-          });
-        }
-        polyPts.push(toPt);
         boundsPoints.push(fromPt, toPt);
 
-        const modeInfo = MODE_META[tr.primaryMode] || MODE_META.walk;
-        let lineColor = modeInfo.color;
-        if (tr.primaryMode === "metro" && tr.metroLines && tr.metroLines.length > 0) {
-          const ml = DATA.METRO_LINES[tr.metroLines[0]];
-          if (ml) lineColor = ml.color === "#F3D03E" ? "#CA8A04" : ml.color;
+        const mr = tr.metroRoute;
+        const exitsMap = DATA.METRO_EXITS || {};
+
+        if (mr && exitsMap[mr.board] && exitsMap[mr.alight] && Array.isArray(mr.segments) && mr.segments.length) {
+          const boardEx = exitsMap[mr.board];
+          const alightEx = exitsMap[mr.alight];
+          const walkInM = haversineMeters(fromPt, boardEx.gcj);
+          const walkOutM = haversineMeters(alightEx.gcj, toPt);
+
+          boundsPoints.push(boardEx.gcj, alightEx.gcj);
+
+          // Part 1: Walk from mission exit to nearest boarding metro exit
+          if (walkInM > 25) {
+            L.polyline([fromPt, boardEx.gcj], {
+              color: "#2f6b4f",
+              weight: 2.8,
+              dashArray: "3 5",
+              opacity: 0.9
+            })
+              .addTo(layerTransfers)
+              .bindTooltip(escapeHtml("🚶 步行至 " + boardEx.name + "（约 " + walkInM + "m）"), {
+                sticky: true,
+                className: "transfer-tooltip"
+              });
+          }
+
+          // Part 2: Official-color Metro rail segments
+          mr.segments.forEach((seg) => {
+            const stFrom = exitsMap[seg.from];
+            const stTo = exitsMap[seg.to];
+            if (!stFrom || !stTo) return;
+            boundsPoints.push(stFrom.gcj, stTo.gcj);
+            shownExits[stFrom.id] = stFrom;
+            shownExits[stTo.id] = stTo;
+
+            const lineColor = getMetroLineColor(seg.line);
+            const ml = DATA.METRO_LINES[seg.line];
+            const lineLabel = ml ? ml.name : seg.line + "号线";
+            L.polyline([stFrom.gcj, stTo.gcj], {
+              color: lineColor,
+              weight: 5,
+              dashArray: "12 5",
+              opacity: 0.92
+            })
+              .addTo(layerTransfers)
+              .bindTooltip(
+                escapeHtml(
+                  "🚇 " + lineLabel + " · " + seg.stops + " 站（" + stFrom.shortName + " → " + stTo.shortName + "）"
+                ),
+                { sticky: true, className: "transfer-tooltip" }
+              );
+          });
+
+          // Part 3: Walk from alighting metro exit to next mission entry
+          if (walkOutM > 25) {
+            L.polyline([alightEx.gcj, toPt], {
+              color: "#2f6b4f",
+              weight: 2.8,
+              dashArray: "3 5",
+              opacity: 0.9
+            })
+              .addTo(layerTransfers)
+              .bindTooltip(escapeHtml("🚶 " + alightEx.name + " 步行至下站（约 " + walkOutM + "m）"), {
+                sticky: true,
+                className: "transfer-tooltip"
+              });
+          }
+
+          shownExits[boardEx.id] = boardEx;
+          shownExits[alightEx.id] = alightEx;
+        } else {
+          const polyPts = [fromPt];
+          if (Array.isArray(tr.waypoints)) {
+            tr.waypoints.forEach((wpId) => {
+              if (DATA.VENUES[wpId]) {
+                polyPts.push(DATA.VENUES[wpId].gcj);
+                boundsPoints.push(DATA.VENUES[wpId].gcj);
+              }
+            });
+          }
+          polyPts.push(toPt);
+
+          const modeInfo = MODE_META[tr.primaryMode] || MODE_META.walk;
+          let lineColor = modeInfo.color;
+          if (tr.primaryMode === "metro" && tr.metroLines && tr.metroLines.length > 0) {
+            lineColor = getMetroLineColor(tr.metroLines[0]);
+          }
+
+          const line = L.polyline(polyPts, {
+            color: lineColor,
+            weight: tr.primaryMode === "metro" || tr.primaryMode === "taxi" ? 4.5 : 3.5,
+            dashArray: modeInfo.dash,
+            opacity: 0.88
+          }).addTo(layerTransfers);
+
+          const shortBadge =
+            modeInfo.label +
+            (tr.metroLines && tr.metroLines.length ? " " + tr.metroLines.join("→") + "号线" : "") +
+            " · " +
+            tr.duration;
+
+          line.bindTooltip(escapeHtml(shortBadge), {
+            sticky: true,
+            className: "transfer-tooltip"
+          });
         }
-
-        const line = L.polyline(polyPts, {
-          color: lineColor,
-          weight: tr.primaryMode === "metro" || tr.primaryMode === "taxi" ? 4.5 : 3.5,
-          dashArray: modeInfo.dash,
-          opacity: 0.88
-        }).addTo(layerTransfers);
-
-        const shortBadge =
-          modeInfo.label +
-          (tr.metroLines && tr.metroLines.length ? " " + tr.metroLines.join("→") + "号线" : "") +
-          " · " +
-          tr.duration;
-
-        line.bindTooltip(escapeHtml(shortBadge), {
-          sticky: true,
-          className: "transfer-tooltip"
-        });
       }
+
+      // Render deduplicated Metro Exit badge markers
+      Object.values(shownExits).forEach((ex) => {
+        if (state.showVenues && VENUE_OVERLAP_EXITS.has(ex.id)) return;
+        const lineNames = (ex.lines || [])
+          .map((ln) => (DATA.METRO_LINES[ln] ? DATA.METRO_LINES[ln].name : ln))
+          .join(" / ");
+        const exitIcon = L.divIcon({
+          className: "",
+          html:
+            '<div class="gz-metro-exit-marker' +
+            (ex.isTransfer ? " is-transfer" : "") +
+            '">🚇 ' +
+            escapeHtml(ex.shortName) +
+            "</div>",
+          iconSize: null,
+          iconAnchor: [38, 10]
+        });
+        L.marker(ex.gcj, { icon: exitIcon })
+          .addTo(layerTransfers)
+          .bindPopup(
+            "<strong>🚇 " +
+              escapeHtml(ex.name) +
+              "</strong><br/>" +
+              "<small>线路：" +
+              escapeHtml(lineNames) +
+              "</small><br/>" +
+              '<a href="' +
+              amapMarkerUrl(ex.gcj[0], ex.gcj[1], "地铁" + ex.name) +
+              '" target="_blank" rel="noopener">高德步行到此地铁口 ↗</a>'
+          );
+      });
     }
 
     // 3. Render Key Venues (airports, gymnasium, hotel hub, PENTA coffee, etc.)
@@ -762,6 +887,68 @@
       })
       .join("");
 
+    let metroChainHtml = "";
+    const exitsMap = DATA.METRO_EXITS || {};
+    if (tr.metroRoute && exitsMap[tr.metroRoute.board] && exitsMap[tr.metroRoute.alight]) {
+      const mr = tr.metroRoute;
+      const boardEx = exitsMap[mr.board];
+      const alightEx = exitsMap[mr.alight];
+      const walkInM = haversineMeters(fromGcj, boardEx.gcj);
+      const walkOutM = haversineMeters(alightEx.gcj, toGcj);
+
+      const segParts = mr.segments.map((seg, sIdx) => {
+        const ml = DATA.METRO_LINES[seg.line];
+        const bg = ml ? ml.color : "#00629B";
+        const fg = ml ? ml.textColor : "#FFFFFF";
+        const lineName = ml ? ml.name : seg.line + "号线";
+        const segBadge =
+          '<span class="metro-seg-pill" style="background:' +
+          bg +
+          ";color:" +
+          fg +
+          ';">' +
+          escapeHtml(lineName + " " + seg.stops + "站") +
+          "</span>";
+        if (sIdx < mr.segments.length - 1 && exitsMap[seg.to]) {
+          const xfer = exitsMap[seg.to];
+          return (
+            segBadge +
+            ' <span class="metro-chain-arrow">→</span> <span class="metro-xfer-tag">🔁 ' +
+            escapeHtml(xfer.shortName) +
+            "</span>"
+          );
+        }
+        return segBadge;
+      });
+
+      const walkInText = mr.walkInLabel ? mr.walkInLabel : "🚶 约" + walkInM + "m";
+
+      metroChainHtml =
+        '<div class="metro-chain-strip">' +
+        '<span class="metro-walk-tag">' +
+        escapeHtml(walkInText) +
+        "</span>" +
+        '<span class="metro-chain-arrow">→</span>' +
+        '<a class="metro-exit-link" href="' +
+        amapMarkerUrl(boardEx.gcj[0], boardEx.gcj[1], "地铁" + boardEx.name) +
+        '" target="_blank" rel="noopener">🚇 ' +
+        escapeHtml(boardEx.name) +
+        " ↗</a>" +
+        '<span class="metro-chain-arrow">→</span>' +
+        segParts.join(' <span class="metro-chain-arrow">→</span> ') +
+        '<span class="metro-chain-arrow">→</span>' +
+        '<a class="metro-exit-link" href="' +
+        amapMarkerUrl(alightEx.gcj[0], alightEx.gcj[1], "地铁" + alightEx.name) +
+        '" target="_blank" rel="noopener">🚇 ' +
+        escapeHtml(alightEx.name) +
+        " ↗</a>" +
+        '<span class="metro-chain-arrow">→</span>' +
+        '<span class="metro-walk-tag">🚶 约' +
+        walkOutM +
+        "m</span>" +
+        "</div>";
+    }
+
     return (
       '<div class="transfer-wrapper">' +
       '<div class="transfer-card mode-' +
@@ -779,6 +966,7 @@
       '<div class="transfer-title">' +
       escapeHtml(tr.title) +
       "</div>" +
+      metroChainHtml +
       '<p class="transfer-detail">' +
       escapeHtml(tr.detail) +
       "</p>" +
@@ -1145,6 +1333,18 @@
           curr.transferToNext.waypoints.forEach((wp) => {
             if (DATA.VENUES[wp]) pts.push(DATA.VENUES[wp].gcj);
           });
+        }
+        if (curr.transferToNext && curr.transferToNext.metroRoute) {
+          const mr = curr.transferToNext.metroRoute;
+          const exitsMap = DATA.METRO_EXITS || {};
+          if (exitsMap[mr.board]) pts.push(exitsMap[mr.board].gcj);
+          if (exitsMap[mr.alight]) pts.push(exitsMap[mr.alight].gcj);
+          if (Array.isArray(mr.segments)) {
+            mr.segments.forEach((seg) => {
+              if (exitsMap[seg.from]) pts.push(exitsMap[seg.from].gcj);
+              if (exitsMap[seg.to]) pts.push(exitsMap[seg.to].gcj);
+            });
+          }
         }
         map.fitBounds(L.latLngBounds(pts), { padding: [50, 50], maxZoom: 16 });
         document.getElementById("map-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });

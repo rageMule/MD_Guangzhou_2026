@@ -41,6 +41,29 @@ window.GZMD_DATA = {
     "城际": { name: "广东城际", color: "#3B5998", textColor: "#FFFFFF" }
   },
 
+  METRO_EXITS: {
+    kecun_d: { id: "kecun_d", name: "客村站 D口", shortName: "客村 D口", lines: ["3", "8"], gcj: [23.096197, 113.320331] },
+    cantontower_b: { id: "cantontower_b", name: "广州塔站 B口", shortName: "广州塔 B口", lines: ["3", "APM"], gcj: [23.105891, 113.325512] },
+    huachengave_b: { id: "huachengave_b", name: "花城大道站 B口", shortName: "花城大道 B口", lines: ["APM"], gcj: [23.118975, 113.324483] },
+    tianhenan_a: { id: "tianhenan_a", name: "天河南站 A口", shortName: "天河南 A口", lines: ["APM"], gcj: [23.131499, 113.324281] },
+    tiyuzhongxinnan_a: { id: "tiyuzhongxinnan_a", name: "体育中心南站 A口", shortName: "体育中心南 A口", lines: ["APM"], gcj: [23.134275, 113.323876] },
+    linhexi_d: { id: "linhexi_d", name: "林和西站 D口", shortName: "林和西 D口", lines: ["3", "APM"], gcj: [23.141291, 113.323830] },
+    zhujiangnewtown: { id: "zhujiangnewtown", name: "珠江新城站（3⇄5换乘）", shortName: "珠江新城 3⇄5", lines: ["3", "5"], isTransfer: true, gcj: [23.119366, 113.321202] },
+    taojin_b: { id: "taojin_b", name: "淘金站 B口", shortName: "淘金 B口", lines: ["5"], gcj: [23.136390, 113.286700] },
+    xiaobei_a: { id: "xiaobei_a", name: "小北站 A口", shortName: "小北 A口", lines: ["5"], gcj: [23.139683, 113.275785] },
+    gongyuanqian: { id: "gongyuanqian", name: "公园前站（1⇄2换乘）", shortName: "公园前 1⇄2", lines: ["1", "2"], isTransfer: true, gcj: [23.125419, 113.264183] },
+    haizhusq_f: { id: "haizhusq_f", name: "海珠广场站 F口", shortName: "海珠广场 F口", lines: ["2", "6"], gcj: [23.115234, 113.265802] },
+    yidelu_a: { id: "yidelu_a", name: "一德路站 A口", shortName: "一德路 A口", lines: ["6"], gcj: [23.114620, 113.256210] },
+    changshoulu_d2: { id: "changshoulu_d2", name: "长寿路站 D2口", shortName: "长寿路 D2口", lines: ["1"], gcj: [23.119200, 113.243500] },
+    chenjiaci_e: { id: "chenjiaci_e", name: "陈家祠站 E口", shortName: "陈家祠 E口", lines: ["1", "8"], gcj: [23.125751, 113.246621] },
+    ximenkou_c: { id: "ximenkou_c", name: "西门口站 C口", shortName: "西门口 C口", lines: ["1"], gcj: [23.123820, 113.253450] },
+    yuexiupark_b1: { id: "yuexiupark_b1", name: "越秀公园站 B1口", shortName: "越秀公园 B1口", lines: ["2"], gcj: [23.140800, 113.260800] },
+    gztrain_d1: { id: "gztrain_d1", name: "广州火车站 D1口", shortName: "广州火车站 D1口", lines: ["2", "5"], gcj: [23.147800, 113.256200] },
+    baiyunpark_c: { id: "baiyunpark_c", name: "白云公园站 C口", shortName: "白云公园 C口", lines: ["2"], gcj: [23.181613, 113.270966] },
+    jiahewanggang: { id: "jiahewanggang", name: "嘉禾望岗站（2⇄3换乘）", shortName: "嘉禾望岗 2⇄3", lines: ["2", "3"], isTransfer: true, gcj: [23.237460, 113.289243] },
+    airportnorth: { id: "airportnorth", name: "机场北站（T2）", shortName: "机场北 T2", lines: ["3"], gcj: [23.395587, 113.305074] }
+  },
+
   VENUES: {
     airport_t2: {
       id: "airport_t2",
@@ -720,6 +743,15 @@ window.GZMD_DATA = {
             altOption: "T3 航站楼暂无直达地铁，深夜或拖大件行李建议直接打车；白天可乘广东城际或 3 号线高增接驳。",
             warning: "⚠️ 3号线机场北末班车 23:15（机场南 23:00），赶不上末班勿等，直接打车！",
             waypoints: ["hub_jiahe"],
+            metroRoute: {
+              board: "airportnorth",
+              transfers: ["jiahewanggang"],
+              alight: "gongyuanqian",
+              segments: [
+                { line: "3", from: "airportnorth", to: "jiahewanggang", stops: 4 },
+                { line: "2", from: "jiahewanggang", to: "gongyuanqian", stops: 8 }
+              ]
+            },
             navModes: ["bus", "car"]
           }
         },
@@ -847,6 +879,14 @@ window.GZMD_DATA = {
             detail: "周日 10:20 前退房带行李到「公园前站 / 海珠广场站」，乘地铁 2 号线（往嘉禾望岗方向）直达「白云公园站」（公园前上车 6 站约 16 分钟，零换乘）。在站内柜或 C 口旁凯德广场·云尚「途简单」寄存大件行李后，从 C 口出向东步行 400 m（约 7 分钟）到达广州体育馆 1 号馆。",
             warning: "🧳 场馆安检严禁大件行李/瓶装水/长柄伞入内，务必在白云公园站寄存妥当！",
             waypoints: ["metro_baiyunpark"],
+            metroRoute: {
+              board: "gongyuanqian",
+              alight: "baiyunpark_c",
+              walkInLabel: "🏨 睡醒退房从公园前酒店进站",
+              segments: [
+                { line: "2", from: "gongyuanqian", to: "baiyunpark_c", stops: 6 }
+              ]
+            },
             navModes: ["bus", "car"]
           }
         },
@@ -867,6 +907,15 @@ window.GZMD_DATA = {
             altOption: "【纯地铁方案（仅限 T2 航站楼且轻装）】：20:00 前在白云公园站乘 2号线（4 站至嘉禾望岗，约 10 分钟）→ 换乘 3号线北延段直达机场北站（T2，约 25 分钟），约 20:45 到站。若在 T3 起飞请勿赌地铁，直接打车！",
             warning: "🚨 Grand Final 是 FT4（七局四胜），19:00 开打很可能打到 21:00 后！千万不要等颁奖结束，19:45–20:00 必须在散场潮前先走，否则打不到车会误机！",
             waypoints: ["metro_baiyunpark"],
+            metroRoute: {
+              board: "baiyunpark_c",
+              transfers: ["jiahewanggang"],
+              alight: "airportnorth",
+              segments: [
+                { line: "2", from: "baiyunpark_c", to: "jiahewanggang", stops: 4 },
+                { line: "3", from: "jiahewanggang", to: "airportnorth", stops: 4 }
+              ]
+            },
             navModes: ["car", "bus"]
           }
         },
@@ -993,6 +1042,14 @@ window.GZMD_DATA = {
             title: "08:00 早晨再出发：公园前站 → 2 号线「越秀公园站 B1口」",
             detail: "建议先把大件行李寄存在 2 号线公园前/广州火车站/白云公园站。越秀公园 06:00 已开门，乘 2 号线往嘉禾望岗方向坐 2 站到越秀公园站 B1 口进西门（五羊雕像起点），一路向东刷出东门，免走回头路。",
             warning: "⚠️ 越秀公园内全园禁骑且有山坡石阶，东门出园后再骑车。",
+            metroRoute: {
+              board: "gongyuanqian",
+              alight: "yuexiupark_b1",
+              walkInLabel: "🏨 08:00 睡醒从公园前酒店进站",
+              segments: [
+                { line: "2", from: "gongyuanqian", to: "yuexiupark_b1", stops: 2 }
+              ]
+            },
             navModes: ["bus", "ride", "car"]
           }
         },
@@ -1043,10 +1100,17 @@ window.GZMD_DATA = {
             modeBadges: ["metro"],
             metroLines: ["5"],
             distance: "约 2.8 km",
-            duration: "地铁 3 站约 12 分钟（含进出站）",
+            duration: "地铁 2 站约 10 分钟（含进出站）",
             cost: "地铁 ¥2",
-            title: "淘金站 B口（白云宾馆门口）→ 地铁 5 号线至「广州火车站（24.6 兰圃）」",
-            detail: "在 20.3 白云宾馆门口淘金站 B 口下地铁，乘 5 号线（往滘口方向）3 站到广州火车站，D1 口出先刷 24.6 广州兰圃与先贤清真寺，再向西至火车站广场收尾。",
+            title: "淘金站 B口（白云宾馆门口）→ 地铁 5 号线 2 站至「广州火车站 D1口（24.6 兰圃）」",
+            detail: "在 20.3 白云宾馆门口淘金站 B 口下地铁，乘 5 号线（往滘口方向）2 站（经小北）到广州火车站，D1 口出先刷 24.6 广州兰圃与先贤清真寺，再向西至火车站广场收尾。",
+            metroRoute: {
+              board: "taojin_b",
+              alight: "gztrain_d1",
+              segments: [
+                { line: "5", from: "taojin_b", to: "gztrain_d1", stops: 2 }
+              ]
+            },
             navModes: ["bus", "car"]
           }
         },
@@ -1081,8 +1145,15 @@ window.GZMD_DATA = {
             distance: "约 804 m",
             duration: "地铁 1 站或骑车 4 分钟",
             cost: "¥1.5–2",
-            title: "08.1 西门瓮城（西门口站）→ 1 号线 1 站 / 骑车至「09.1 陈家祠」",
-            detail: "从 08.1 西门瓮城旁的西门口站乘 1 号线 1 站至陈家祠站 E 口（出站 20m 即 09.1），或沿中山七路向西骑行 804 m（4 分钟）。",
+            title: "08.1 西门瓮城（西门口站 C口）→ 1 号线 1 站 / 骑车至「09.1 陈家祠 E口」",
+            detail: "从 08.1 西门瓮城旁的西门口站 C 口乘 1 号线 1 站至陈家祠站 E 口（出站 20m 即 09.1），或沿中山七路向西骑行 804 m（4 分钟）。",
+            metroRoute: {
+              board: "ximenkou_c",
+              alight: "chenjiaci_e",
+              segments: [
+                { line: "1", from: "ximenkou_c", to: "chenjiaci_e", stops: 1 }
+              ]
+            },
             navModes: ["ride", "bus", "walk"]
           }
         },
@@ -1098,10 +1169,19 @@ window.GZMD_DATA = {
             distance: "约 9.5 km",
             duration: "地铁约 28 分钟 / 打车约 25 分钟",
             cost: "地铁 ¥4 / 打车约 ¥28–35",
-            title: "陈家祠站 → 1 号线至公园前换 2 号线 →「白云公园站 C口」",
-            detail: "从陈家祠站乘 1 号线往广州东站方向（2 站）到公园前站，站内换乘 2 号线往嘉禾望岗方向（6 站）直达白云公园站，在站内/凯德云尚取或存行李，步行 400 m 至广州体育馆 1 号馆。",
+            title: "陈家祠站 E口 → 1 号线至公园前换 2 号线 →「白云公园站 C口」",
+            detail: "从陈家祠站 E 口乘 1 号线往广州东站方向（2 站）到公园前站，站内换乘 2 号线往嘉禾望岗方向（6 站）直达白云公园站 C 口，在站内/凯德云尚取或存行李，步行 400 m 至广州体育馆 1 号馆。",
             warning: "⏰ 约 11:30 抵达赛场，刚好赶上 12:00/12:30 OWCS Day 5 开场！",
             waypoints: ["metro_baiyunpark"],
+            metroRoute: {
+              board: "chenjiaci_e",
+              transfers: ["gongyuanqian"],
+              alight: "baiyunpark_c",
+              segments: [
+                { line: "1", from: "chenjiaci_e", to: "gongyuanqian", stops: 2 },
+                { line: "2", from: "gongyuanqian", to: "baiyunpark_c", stops: 6 }
+              ]
+            },
             navModes: ["bus", "car"]
           }
         },
@@ -1121,6 +1201,15 @@ window.GZMD_DATA = {
             detail: "务必提前叫车走机场高速，最晚 20:45 前到航站楼安检，确保赶上 22:00 起飞。",
             warning: "🚨 勿等 19:00 Grand Final 打满 7 局结束才走！",
             waypoints: ["metro_baiyunpark"],
+            metroRoute: {
+              board: "baiyunpark_c",
+              transfers: ["jiahewanggang"],
+              alight: "airportnorth",
+              segments: [
+                { line: "2", from: "baiyunpark_c", to: "jiahewanggang", stops: 4 },
+                { line: "3", from: "jiahewanggang", to: "airportnorth", stops: 4 }
+              ]
+            },
             navModes: ["car", "bus"]
           }
         },
@@ -1151,8 +1240,15 @@ window.GZMD_DATA = {
           timeWindow: "第 1 站 · 珠影星光城（19.6 进 → 19.2 出）", actionHint: "3/8号线 客村站 D口附近，自南向北刷至丽影广场",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["3"], distance: "约 1.1 km", duration: "地铁 1 站约 6 分钟 / 单车 6 分钟", cost: "¥2 / ¥1.5",
-            title: "19.2 丽影广场（客村站）→ 3 号线 1 站 / 骑车至「18.4 广州塔广场」",
-            detail: "从 19.2 丽影广场（客村站北口）乘 3 号线北行 1 站到广州塔站，或沿艺苑路向北骑共享单车约 6 分钟直达 18.4 广州塔广场（南侧入口）。",
+            title: "19.2 丽影广场（客村站 D口）→ 3 号线 1 站 / 骑车至「18.4 广州塔广场（广州塔站 B口）」",
+            detail: "从 19.2 丽影广场步行约 80 m 到客村站 D 口，乘 3 号线北行 1 站到广州塔站 B 口出即近 18.4 广州塔广场；亦可沿艺苑路向北骑共享单车约 6 分钟直达。",
+            metroRoute: {
+              board: "kecun_d",
+              alight: "cantontower_b",
+              segments: [
+                { line: "3", from: "kecun_d", to: "cantontower_b", stops: 1 }
+              ]
+            },
             warning: "🚫 广州塔观景平台及江边禁停单车，骑车请停在艺苑路/新港中路或广州塔广场外围。", navModes: ["bus", "ride", "walk"]
           }
         },
@@ -1191,8 +1287,15 @@ window.GZMD_DATA = {
           timeWindow: "第 5 站 · 广州图书馆（16.3 进 → 16.6 出）", actionHint: "从图书馆西侧广场一路向北收尾于「16.6 K11」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["APM"], distance: "约 1.4 km", duration: "APM 线 3 站约 9 分钟 / 单车 8 分钟", cost: "¥2 / ¥1.5",
-            title: "16.6 K11（APM 花城大道站）→ APM 北行 3 站 / 骑车至「14.1 天河南商业街」",
-            detail: "在 K11 西侧 APM 花城大道站乘 APM 线（往林和西方向）3 站至天河南站 A 口出站即达「14.1 天河南商业街」；或到珠江东路/华夏路外扫单车沿体育西路向北骑 8 分钟。",
+            title: "16.6 K11（花城大道站 B口）→ APM 北行 3 站 / 骑车至「14.1 天河南商业街（天河南站 A口）」",
+            detail: "在 K11 西侧步行约 170 m 至 APM 花城大道站 B 口，乘 APM 线（往林和西方向）3 站至天河南站 A 口出站步行约 60 m 即达「14.1 天河南商业街」；或到珠江东路/华夏路外扫单车沿体育西路向北骑 8 分钟。",
+            metroRoute: {
+              board: "huachengave_b",
+              alight: "tianhenan_a",
+              segments: [
+                { line: "APM", from: "huachengave_b", to: "tianhenan_a", stops: 3 }
+              ]
+            },
             altOption: "APM 线独立计费 ¥2，刷羊城通/乘车码即可。", navModes: ["bus", "ride"]
           }
         },
@@ -1201,8 +1304,15 @@ window.GZMD_DATA = {
           timeWindow: "第 6 站 · 天环 Parc Central（14.1 进 → 14.6 出）", actionHint: "自南向北穿过天环地面公园至「14.6 正佳广场」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["APM", "3"], distance: "约 950 m", duration: "APM 2 站约 6 分钟 / 单车 6 分钟", cost: "¥2 / ¥1.5",
-            title: "14.6 正佳广场 → APM 体育中心南至「林和西」/ 骑车北上至「13.1 拥抱世界」",
-            detail: "从正佳西侧体育中心南站乘 APM 线 2 站到林和西站 D 口出即达 13.1；或沿体育东路/天河北路骑共享单车向北约 950 m（6 分钟）直达「13.1 拥抱世界」。",
+            title: "14.6 正佳广场（体育中心南站 A口）→ APM 2 站至「林和西站 D口（13.1 拥抱世界）」",
+            detail: "从正佳西侧步行约 290 m 至 APM 体育中心南站 A 口，乘 APM 线 2 站到林和西站 D 口出向北步行约 250 m 即达 13.1；或沿体育东路/天河北路骑共享单车向北约 950 m（6 分钟）。",
+            metroRoute: {
+              board: "tiyuzhongxinnan_a",
+              alight: "linhexi_d",
+              segments: [
+                { line: "APM", from: "tiyuzhongxinnan_a", to: "linhexi_d", stops: 2 }
+              ]
+            },
             navModes: ["bus", "ride"]
           }
         },
@@ -1211,8 +1321,17 @@ window.GZMD_DATA = {
           timeWindow: "第 7 站 · 中信大厦（13.1 进 → 13.6 出）", actionHint: "天河北路一路向北收尾于「13.6 体院浮雕」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "taxi"], metroLines: ["3", "5"], distance: "约 3.8 km", duration: "地铁约 18 分钟 / 打车约 11 分钟", cost: "地铁 ¥3 / 打车约 ¥16",
-            title: "13.6 体院浮雕（林和西站）→ 3号线转 5号线至「20.6 淘金口袋公园」",
-            detail: "从林和西站乘 3 号线南行 3 站到珠江新城站，站内换乘 5 号线（往滘口方向）3 站至淘金站 B 口出向东步行 100 m 即达「20.6 淘金口袋公园」。",
+            title: "13.6 体院浮雕（林和西站 D口）→ 3号线 2站换 5号线 5站 →「淘金站 B口（20.6）」",
+            detail: "从 13.6 步行约 360 m 至林和西站 D 口，乘 3 号线南行 2 站（经体育西路）到珠江新城站，站内换乘 5 号线（往滘口方向）5 站至淘金站 B 口出向东步行约 180 m 即达「20.6 淘金口袋公园」。",
+            metroRoute: {
+              board: "linhexi_d",
+              transfers: ["zhujiangnewtown"],
+              alight: "taojin_b",
+              segments: [
+                { line: "3", from: "linhexi_d", to: "zhujiangnewtown", stops: 2 },
+                { line: "5", from: "zhujiangnewtown", to: "taojin_b", stops: 5 }
+              ]
+            },
             altOption: "夜间停运或不想折腾换乘，从林和西路直接打车走广园快速/环市东路仅约 11 分钟（¥16）。", navModes: ["bus", "car"]
           }
         },
@@ -1291,8 +1410,15 @@ window.GZMD_DATA = {
           timeWindow: "第 15 站 · 海珠广场（06.6 进 → 06.1 出）", actionHint: "穿过海珠广场自东向西收尾于「06.1 蔬菜水果」",
           transferToNext: {
             primaryMode: "bike", modeBadges: ["bike", "walk", "metro"], metroLines: ["6"], distance: "约 811 m", duration: "单车 4 分钟 / 步行 11 分钟 / 6号线 1 站", cost: "¥1.5 / 免费 / ¥2",
-            title: "06.1 蔬菜水果 → 沿沿江西路西行 811m 至「22.6 东亚酒店旧址」",
-            detail: "从海珠广场西侧沿沿江西路江边非机动车道向西骑行 4 分钟（或步行 11 分钟）即达「22.6 东亚酒店旧址」；也可乘 6 号线 1 站到一德路站。",
+            title: "06.1 蔬菜水果（海珠广场 F口）→ 骑车 / 6号线 1 站至「一德路 A口（22.6）」",
+            detail: "从海珠广场西侧沿沿江西路江边非机动车道向西骑行 4 分钟（或步行 11 分钟）即达「22.6 东亚酒店旧址」；如乘地铁可从海珠广场站 F 口进乘 6 号线 1 站至一德路站 A 口向南步行约 450 m。",
+            metroRoute: {
+              board: "haizhusq_f",
+              alight: "yidelu_a",
+              segments: [
+                { line: "6", from: "haizhusq_f", to: "yidelu_a", stops: 1 }
+              ]
+            },
             navModes: ["ride", "walk", "bus"]
           }
         },
@@ -1331,8 +1457,15 @@ window.GZMD_DATA = {
           timeWindow: "第 19 站 · 永庆坊（11.2 进 → 11.6 出）", actionHint: "穿过粤剧博物馆与永庆大街收尾于西口「11.6 永庆坊导览图」",
           transferToNext: {
             primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["1"], distance: "约 1.5 km", duration: "单车 7 分钟 / 地铁+步行 15 分钟", cost: "¥1.5 / ¥2",
-            title: "11.6 永庆坊西口 → 沿康王中路骑车北上 1.5 km 至「09.4 荔湾体育馆」",
-            detail: "出恩宁路在多宝路/宝华路扫共享单车沿康王中路向北骑行约 7 分钟直达「09.4 荔湾体育馆」；或步行至长寿路站乘 1 号线 1 站至陈家祠站。",
+            title: "11.6 永庆坊西口 → 康王中路骑车 / 1号线「长寿路 D2口 → 陈家祠 E口（09.4）」",
+            detail: "出恩宁路在多宝路/宝华路扫共享单车沿康王中路向北骑行约 7 分钟直达「09.4 荔湾体育馆」；如乘地铁可步行至长寿路站 D2 口乘 1 号线 1 站至陈家祠站 E 口。",
+            metroRoute: {
+              board: "changshoulu_d2",
+              alight: "chenjiaci_e",
+              segments: [
+                { line: "1", from: "changshoulu_d2", to: "chenjiaci_e", stops: 1 }
+              ]
+            },
             navModes: ["ride", "bus"]
           }
         },
@@ -1341,8 +1474,15 @@ window.GZMD_DATA = {
           timeWindow: "第 20 站 · 陈家祠（09.4 进 → 09.1 出）", actionHint: "经动感小西关、陈氏书院一路向东收尾于「09.1 陈家祠简介牌（E口）」",
           transferToNext: {
             primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["1"], distance: "约 804 m", duration: "单车 4 分钟 / 1 号线 1 站 6 分钟", cost: "¥1.5 / ¥2",
-            title: "09.1 陈家祠简介牌 → 沿中山七路东行 804m 至「08.1 西门瓮城遗址」",
-            detail: "在陈家祠 E 口外扫共享单车沿中山七路向东骑 4 分钟直达「08.1 西门瓮城遗址简介」；或直接乘 1 号线东行 1 站到西门口站 C 口出站即到。",
+            title: "09.1 陈家祠 E口 → 1 号线 1 站至「西门口 C口（08.1）」/ 骑车 804m",
+            detail: "在陈家祠 E 口外扫共享单车沿中山七路向东骑 4 分钟直达「08.1 西门瓮城遗址简介」；或直接从陈家祠站 E 口进乘 1 号线东行 1 站到西门口站 C 口出站即到。",
+            metroRoute: {
+              board: "chenjiaci_e",
+              alight: "ximenkou_c",
+              segments: [
+                { line: "1", from: "chenjiaci_e", to: "ximenkou_c", stops: 1 }
+              ]
+            },
             navModes: ["ride", "bus", "walk"]
           }
         },
@@ -1361,8 +1501,17 @@ window.GZMD_DATA = {
           timeWindow: "第 22 站 · 五仙古观（04.1 进 → 04.5 出）", actionHint: "自西向东穿过学宫街收尾于东北侧「04.5 学宫街街坊」",
           transferToNext: {
             primaryMode: "bike", modeBadges: ["bike", "metro", "taxi"], metroLines: ["2"], distance: "约 1.9 km", duration: "单车 10 分钟 / 打车 7 分钟", cost: "¥1.5 / 约 ¥13",
-            title: "04.5 学宫街 → 沿解放北/小北路北骑 1.9 km 至「10.6 越秀公园东门（⚠️06:00–22:00）」",
-            detail: "从 04.5 往北出中山五路（或经解放北路/小北路）骑共享单车 10 分钟直达「10.6 越秀公园东门」，东进西出上镇海楼再下五羊雕像免走回头路！",
+            title: "04.5 学宫街 → 骑车 /「公园前站 2号线→火车站换 5号线→小北 A口（10.6）」",
+            detail: "从 04.5 往北出中山五路（或经解放北路/小北路）骑共享单车 10 分钟直达「10.6 越秀公园东门」；若乘地铁可步行至公园前站乘 2 号线（3 站到广州火车站）换 5 号线（1 站到小北站 A 口），出站步行约 520 m 至东门。",
+            metroRoute: {
+              board: "gongyuanqian",
+              transfers: ["gztrain_d1"],
+              alight: "xiaobei_a",
+              segments: [
+                { line: "2", from: "gongyuanqian", to: "gztrain_d1", stops: 3 },
+                { line: "5", from: "gztrain_d1", to: "xiaobei_a", stops: 1 }
+              ]
+            },
             warning: "⚠️ 越秀公园 22:00 闭园！若夜刷请直接去旁边公园前站乘 2 号线向北 3 站跳至终点「24 广州火车站」，跳过 10 号。", navModes: ["ride", "car", "bus"]
           }
         },
@@ -1371,8 +1520,15 @@ window.GZMD_DATA = {
           timeWindow: "第 23 站 · 广州古城墙（⚠️夜闭｜10.6 进 → 10.1 出）", actionHint: "东门进一路沿着古城墙向西刷下五羊雕像出西门",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["2"], distance: "约 977 m", duration: "单车 5 分钟 / 2 号线 1 站 5 分钟", cost: "¥1.5 / ¥2",
-            title: "10.1 五羊雕像（越秀公园西门）→ 2 号线 1 站 / 骑车北上至「24.6 广州兰圃」",
-            detail: "出越秀公园西门沿解放北路向北骑车 5 分钟（977 m）直达「24.6 广州兰圃」；也可进越秀公园站乘 2 号线 1 站至广州火车站。",
+            title: "10.1 五羊雕像（越秀公园站 B1口）→ 2 号线 1 站至「广州火车站 D1口（24.6 兰圃）」",
+            detail: "出越秀公园西门沿解放北路向北骑车 5 分钟（977 m）直达「24.6 广州兰圃」；也可进越秀公园站 B1 口乘 2 号线 1 站至广州火车站 D1 口。",
+            metroRoute: {
+              board: "yuexiupark_b1",
+              alight: "gztrain_d1",
+              segments: [
+                { line: "2", from: "yuexiupark_b1", to: "gztrain_d1", stops: 1 }
+              ]
+            },
             navModes: ["ride", "bus"]
           }
         },
