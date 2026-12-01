@@ -793,7 +793,8 @@
             const cls =
               "seq-chip" +
               (isVenue ? " is-venue" : "") +
-              (isClosed ? " is-night-closed" : "");
+              (isClosed ? " is-night-closed" : "") +
+              (step.nightBatch ? " is-night-batch" : "");
             const label = isVenue ? entity.icon + " " + entity.shortName : entity.id + " " + entity.name;
             return (
               '<button class="' +
@@ -1132,6 +1133,7 @@
       "</div>" +
       "</div>" +
       '<div class="step-right">' +
+      (step.nightBatch ? '<span class="tag tag-night-batch">🌙 00:00 开牌留存</span>' : "") +
       (m.nightOk
         ? '<span class="tag tag-ok">🌙 24h可夜刷</span>'
         : '<span class="tag tag-danger">⛔ 夜间关闭</span>') +
@@ -1273,9 +1275,17 @@
     toolbar.style.display = "flex";
     const steps = route.steps;
     let html = '<div class="route-flow">';
+    let nightDividerShown = false;
 
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i];
+      if (step.nightBatch && !nightDividerShown) {
+        nightDividerShown = true;
+        html +=
+          '<div class="night-cutoff-divider">' +
+          "🌙 <strong>周日 00:00 零点夜刷开牌区</strong> · 最后 6 个任务全部 24h 室外可刷，纯步行/单车零地铁（任务间合计仅 1.1 km，约 1.5–2 小时直接开 MD 牌子！）" +
+          "</div>";
+      }
       html += step.refType === "venue" ? renderVenueCard(step, i) : renderMissionCard(step, i);
       if (i < steps.length - 1 && step.transferToNext) {
         html += renderTransferCard(step, steps[i + 1], i);

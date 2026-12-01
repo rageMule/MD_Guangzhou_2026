@@ -1226,18 +1226,18 @@ window.GZMD_DATA = {
     full24_atlas: {
       id: "full24_atlas",
       tabLabel: "🗺️ 24 任务全城转场图谱（含交通方式）",
-      shortTitle: "羊城零折返环线 · 24 任务最优串联与进出点规划（含 23 段接驳）",
+      shortTitle: "周六前 18 任务 + 周日 00:00 夜刷最后 6 个开牌（纯步行/单车收尾）",
       summary: {
-        duration: "全线刷完约 7–9 小时（⚠️ 与周日看 OWCS 冲突）",
-        distance: "直线合计约 32.9 km / 实走约 35–36 km（较原路线省 10.7 km 绕行）",
-        transitMix: "短距步行（多段 50–450m）+ 共享单车 + 地铁 1/2/3/5/6/APM",
-        hotelTip: "终点 24 广州火车站乘 2 号线仅 4 站（10 分钟）直达 OWCS 体育馆"
+        duration: "前 18 站约 6–7h（周六白天）+ 最后 6 站约 1.5–2h（周日 00:00 零点开牌）",
+        distance: "全线直线 33.3 km（最后 6 站紧靠在一起，任务间合计仅 1.1 km）",
+        transitMix: "前 18 站地铁/单车/步行 · 最后 6 站纯步行/共享单车零地铁",
+        hotelTip: "最后 6 站紧邻公园前/海珠广场酒店，02:00 前拿牌回酒店睡饱看 OWCS！"
       },
-      description: "基于 Ingress MD 任意顺序规则全局优化了 24 任务顺序与每个任务的进/出 Portal（19 → 18 → 17 → 15 → 16 → 14 → 13 → 20 → 21 → 07 → 01 → 03 → 02 → 05 → 06 → 22 → 12 → 23 → 11 → 09 → 08 → 04 → 10 → 24），彻底消除 18 → 17 跨江绕行、沙面反复折返与火车站远跳，终点紧邻 2 号线直通赛场！⚠️ 提醒：24 任务全刷与周日白天看 OWCS 冲突，可按需截取区段或勾选仅高亮 24h 可夜刷。",
+      description: "专门按「周六先刷前 18 个（含海心桥、越秀公园等日间限定点）→ 留最后 6 个紧靠在一起的 24 小时可夜刷任务等周日 00:00 补刷开牌」重新编排：前 18 站（19 → 18 → 17 → 15 → 16 → 14 → 13 → 20 → 21 → 10 → 24 → 08 → 09 → 11 → 23 → 12 → 22 → 04），周日 00:00 零点后纯步行连刷（06 → 05 → 02 → 03 → 01 → 07），6 个任务全在海珠广场—北京路—中山四路步行圈内，刷完直接回公园前/海珠广场酒店睡觉！",
       steps: [
         {
           refType: "mission", refId: "19", portalOrder: [5, 4, 3, 2, 0, 1],
-          timeWindow: "第 1 站 · 珠影星光城（19.6 进 → 19.2 出）", actionHint: "3/8号线 客村站 D口附近，自南向北刷至丽影广场",
+          timeWindow: "周六第 1 站 · 珠影星光城（19.6 进 → 19.2 出）", actionHint: "3/8号线 客村站 D口附近，自南向北刷至丽影广场",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["3"], distance: "约 1.1 km", duration: "地铁 1 站约 6 分钟 / 单车 6 分钟", cost: "¥2 / ¥1.5",
             title: "19.2 丽影广场（客村站 D口）→ 3 号线 1 站 / 骑车至「18.4 广州塔广场（广州塔站 B口）」",
@@ -1254,17 +1254,17 @@ window.GZMD_DATA = {
         },
         {
           refType: "mission", refId: "18", portalOrder: [3, 4, 5, 0, 2, 1],
-          timeWindow: "第 2 站 · 广州塔（18.4 进 → 18.2 出）", actionHint: "从南侧广州塔广场绕塔一圈收尾于西北侧「18.2 媒体港」",
+          timeWindow: "周六第 2 站 · 广州塔（18.4 进 → 18.2 出）", actionHint: "从南侧广州塔广场绕塔一圈收尾于西北侧「18.2 媒体港」",
           transferToNext: {
             primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 280 m", duration: "步行 4 分钟", cost: "免费（需预约）",
             title: "18.2 媒体港 → 沿阅江西路西行 280m 直上「17.6 海心桥」南端！",
             detail: "做完 18.2 媒体港后无需绕回广州塔北广场，直接沿阅江西路向西步行 280 m（4 分钟）即达海心桥南端入口（17.6 海心桥），过安检上桥一路向北跨江！",
-            warning: "⚠️ 海心桥仅 07:00–23:00 开放且周末需「海心桥」官微实名预约；若夜刷请从广州塔站乘 APM 线过江跳过 17 号。", navModes: ["walk"]
+            warning: "⚠️ 海心桥仅 07:00–23:00 开放且周末需「海心桥」官微实名预约，务必安排在周六白天完成！", navModes: ["walk"]
           }
         },
         {
           refType: "mission", refId: "17", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 3 站 · 海心桥（⚠️夜闭｜17.6 进 → 17.1 出）", actionHint: "南端上桥跨江过海心沙，北口「17.1 I LOVE GZ」出来",
+          timeWindow: "周六第 3 站 · 海心桥（⚠️日间限定｜17.6 进 → 17.1 出）", actionHint: "南端上桥跨江过海心沙，北口「17.1 I LOVE GZ」出来",
           transferToNext: {
             primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 90 m", duration: "步行 1–2 分钟", cost: "免费",
             title: "17.1 I LOVE GZ → 过临江大道斑马线 90m 即达「15.6 花城广场石碑」",
@@ -1274,7 +1274,7 @@ window.GZMD_DATA = {
         },
         {
           refType: "mission", refId: "15", portalOrder: [5, 4, 0, 1, 3, 2],
-          timeWindow: "第 4 站 · 广州大剧院（15.6 进 → 15.3 出）", actionHint: "由南向北经大剧院至北侧「15.3 广州少年宫」",
+          timeWindow: "周六第 4 站 · 广州大剧院（15.6 进 → 15.3 出）", actionHint: "由南向北经大剧院至北侧「15.3 广州少年宫」",
           transferToNext: {
             primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 135 m", duration: "步行 2 分钟", cost: "免费",
             title: "15.3 广州少年宫 → 向东横穿花城广场绿地 135m 至「16.3 亚运投影」",
@@ -1284,7 +1284,7 @@ window.GZMD_DATA = {
         },
         {
           refType: "mission", refId: "16", portalOrder: [2, 1, 0, 3, 4, 5],
-          timeWindow: "第 5 站 · 广州图书馆（16.3 进 → 16.6 出）", actionHint: "从图书馆西侧广场一路向北收尾于「16.6 K11」",
+          timeWindow: "周六第 5 站 · 广州图书馆（16.3 进 → 16.6 出）", actionHint: "从图书馆西侧广场一路向北收尾于「16.6 K11」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["APM"], distance: "约 1.4 km", duration: "APM 线 3 站约 9 分钟 / 单车 8 分钟", cost: "¥2 / ¥1.5",
             title: "16.6 K11（花城大道站 B口）→ APM 北行 3 站 / 骑车至「14.1 天河南商业街（天河南站 A口）」",
@@ -1301,7 +1301,7 @@ window.GZMD_DATA = {
         },
         {
           refType: "mission", refId: "14", portalOrder: [0, 1, 2, 3, 4, 5],
-          timeWindow: "第 6 站 · 天环 Parc Central（14.1 进 → 14.6 出）", actionHint: "自南向北穿过天环地面公园至「14.6 正佳广场」",
+          timeWindow: "周六第 6 站 · 天环 Parc Central（14.1 进 → 14.6 出）", actionHint: "自南向北穿过天环地面公园至「14.6 正佳广场」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["APM", "3"], distance: "约 950 m", duration: "APM 2 站约 6 分钟 / 单车 6 分钟", cost: "¥2 / ¥1.5",
             title: "14.6 正佳广场（体育中心南站 A口）→ APM 2 站至「林和西站 D口（13.1 拥抱世界）」",
@@ -1318,7 +1318,7 @@ window.GZMD_DATA = {
         },
         {
           refType: "mission", refId: "13", portalOrder: [0, 1, 2, 3, 4, 5],
-          timeWindow: "第 7 站 · 中信大厦（13.1 进 → 13.6 出）", actionHint: "天河北路一路向北收尾于「13.6 体院浮雕」",
+          timeWindow: "周六第 7 站 · 中信大厦（13.1 进 → 13.6 出）", actionHint: "天河北路一路向北收尾于「13.6 体院浮雕」",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "taxi"], metroLines: ["3", "5"], distance: "约 3.8 km", duration: "地铁约 18 分钟 / 打车约 11 分钟", cost: "地铁 ¥3 / 打车约 ¥16",
             title: "13.6 体院浮雕（林和西站 D口）→ 3号线 2站换 5号线 5站 →「淘金站 B口（20.6）」",
@@ -1332,195 +1332,42 @@ window.GZMD_DATA = {
                 { line: "5", from: "zhujiangnewtown", to: "taojin_b", stops: 5 }
               ]
             },
-            altOption: "夜间停运或不想折腾换乘，从林和西路直接打车走广园快速/环市东路仅约 11 分钟（¥16）。", navModes: ["bus", "car"]
+            altOption: "不想折腾换乘，从林和西路直接打车走广园快速/环市东路仅约 11 分钟（¥16）。", navModes: ["bus", "car"]
           }
         },
         {
-          refType: "mission", refId: "20", portalOrder: [5, 4, 0, 1, 3, 2],
-          timeWindow: "第 8 站 · 白云宾馆（20.6 进 → 20.3 出）", actionHint: "由东向西顺环市东路刷至「20.3 白云宾馆」门口",
+          refType: "mission", refId: "20", portalOrder: [5, 4, 0, 1, 2, 3],
+          timeWindow: "周六第 8 站 · 白云宾馆（20.6 进 → 20.4 出）", actionHint: "由东向西顺环市东路刷至「20.4 环市东广场」",
           transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 54 m", duration: "步行 1 分钟", cost: "免费",
-            title: "20.3 白云宾馆 → 过环市东路斑马线/地下通道 54m 即达「21.2 一帆风顺」",
-            detail: "过街即到对面花园酒店门口雕塑「21.2 一帆风顺」，全程仅 54 米。",
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 80 m", duration: "步行 1–2 分钟", cost: "免费",
+            title: "20.4 环市东广场 → 过环市东路人行横道/地下通道 80m 即达「21.5 花园酒店喷泉」",
+            detail: "过街即到对面花园酒店门前喷泉，步行仅 80 米。",
             navModes: ["walk"]
           }
         },
         {
-          refType: "mission", refId: "21", portalOrder: [1, 0, 2, 3, 4, 5],
-          timeWindow: "第 9 站 · 花园酒店（21.2 进 → 21.6 出）", actionHint: "环市东路南侧绕至「21.6 花园酒店大堂壁画」",
+          refType: "mission", refId: "21", portalOrder: [4, 5, 3, 1, 0, 2],
+          timeWindow: "周六第 9 站 · 花园酒店（21.5 进 → 21.3 出）", actionHint: "绕花园酒店前广场收尾于西北侧「21.3 大飙客」",
           transferToNext: {
-            primaryMode: "bike", modeBadges: ["bike", "walk"], metroLines: [], distance: "约 1.3 km", duration: "单车 7 分钟 / 步行 17 分钟", cost: "¥1.5 / 免费",
-            title: "21.6 花园酒店 → 沿建设大马路/越秀北路南骑 1.3 km 至「07.1 东平大押」",
-            detail: "从花园酒店南侧沿建设大马路（或西侧越秀北路）一路向南骑共享单车 7 分钟直达越秀中路/中山四路口「07.1 东平大押」（不建议坐地铁绕区庄/公园前，骑车快一倍！）。",
-            navModes: ["ride", "walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "07", portalOrder: [0, 3, 4, 5, 2, 1],
-          timeWindow: "第 10 站 · 广东贡院明远楼旧址（07.1 进 → 07.2 出）", actionHint: "沿省图外围环线一圈回到中山四路「07.2 康有为梁启超」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 213 m", duration: "步行 3 分钟", cost: "免费",
-            title: "07.2 康有为梁启超 → 过越秀中路路口西行 213m 至「01.6 农讲所」",
-            detail: "沿中山四路人行道向西过路口即达「01.6 Peasant Movement Institute」。",
-            navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "01", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 11 站 · 南越王博物院（01.6 进 → 01.1 出）", actionHint: "沿中山四路自东向西收尾于「01.1 南越王宫博物馆」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 201 m", duration: "步行 3 分钟", cost: "免费",
-            title: "01.1 南越王宫博物馆 → 西行 201m 左转进入「03.6 北京路北端」",
-            detail: "沿中山四路向西 201 m 至北京路口，左转即到「03.6 越秀区全域旅游导览图（北京路）」。",
-            warning: "🚫 北京路步行街全天禁骑，进入前请勿骑车。", navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "03", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 12 站 · 北京路古道遗址（03.6 进 → 03.1 出）", actionHint: "沿北京路步行街自北向南刷到「03.1 北京路步行街」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 151 m", duration: "步行 2 分钟", cost: "免费",
-            title: "03.1 北京路步行街 → 沿西湖路/惠福东路步行 151m 至「02.6 大佛寺殿堂」",
-            detail: "顺着步行街右转进入大佛寺北侧步行 2 分钟即达「02.6 大佛寺殿堂」（骑楼避雨）。",
-            navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "02", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 13 站 · 大佛寺（02.6 进 → 02.1 出）", actionHint: "从大佛寺北侧刷回惠福东路东口「02.1 廖承志旧址」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 387 m", duration: "步行 5 分钟", cost: "免费",
-            title: "02.1 廖承志旧址 → 沿北京路南段直行 387m 至「05.6 太平沙牌坊」",
-            detail: "出惠福东路沿北京路南段向南直行 387 m（穿过文明路/万福路）即达「05.6 太平沙牌坊」。",
-            navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "05", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 14 站 · 天字码头（05.6 进 → 05.1 出）", actionHint: "沿北京南路到珠江边天字码头，西行至「05.1 中国人民银行旧址」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 190 m", duration: "步行 3 分钟", cost: "免费",
-            title: "05.1 中国人民银行旧址 → 沿沿江中路西行 190m 即达「06.6 肇庆会馆遗址」",
-            detail: "顺着珠江边平地步道向西仅走 190 m（3 分钟）即进入海珠广场东侧。",
-            navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "06", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 15 站 · 海珠广场（06.6 进 → 06.1 出）", actionHint: "穿过海珠广场自东向西收尾于「06.1 蔬菜水果」",
-          transferToNext: {
-            primaryMode: "bike", modeBadges: ["bike", "walk", "metro"], metroLines: ["6"], distance: "约 811 m", duration: "单车 4 分钟 / 步行 11 分钟 / 6号线 1 站", cost: "¥1.5 / 免费 / ¥2",
-            title: "06.1 蔬菜水果（海珠广场 F口）→ 骑车 / 6号线 1 站至「一德路 A口（22.6）」",
-            detail: "从海珠广场西侧沿沿江西路江边非机动车道向西骑行 4 分钟（或步行 11 分钟）即达「22.6 东亚酒店旧址」；如乘地铁可从海珠广场站 F 口进乘 6 号线 1 站至一德路站 A 口向南步行约 450 m。",
+            primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["5"], distance: "约 1.4 km", duration: "单车 7 分钟 / 5号线 1 站+步行 7 分钟", cost: "¥1.5 / ¥2",
+            title: "21.3 大飙客 → 环市中路西骑 1.4 km / 5号线「淘金 B口 → 小北 A口」至「10.6 越秀公园东门」",
+            detail: "沿环市中路非机动车道向西骑共享单车约 7 分钟直达「10.6 越秀公园东门」；也可从淘金站 B 口乘 5 号线 1 站至小北站 A 口出站向西步行约 520 m 入东门。",
             metroRoute: {
-              board: "haizhusq_f",
-              alight: "yidelu_a",
-              segments: [
-                { line: "6", from: "haizhusq_f", to: "yidelu_a", stops: 1 }
-              ]
-            },
-            navModes: ["ride", "walk", "bus"]
-          }
-        },
-        {
-          refType: "mission", refId: "22", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 16 站 · 爱群大厦（22.6 进 → 22.1 出）", actionHint: "沿沿江西路骑楼街一路向西至「22.1 南方大厦」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 151 m", duration: "步行 2 分钟", cost: "免费",
-            title: "22.1 南方大厦 → 过人民桥下西行 151m 即达「12.6 十三行科技文化中心浮雕」",
-            detail: "沿着西堤二马路向西穿过人民桥下仅 151 m（2 分钟）即切入文化公园东门。",
-            navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "12", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 17 站 · 广州十三行博物馆（12.6 进 → 12.1 出）", actionHint: "穿过文化公园过桥上沙面东端「12.1 友好园」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 199 m", duration: "步行 3 分钟", cost: "免费",
-            title: "12.1 友好园 @Shamian → 沿沙面岛主街西行 199m 即达「23.4 沙面」",
-            detail: "顺着沙面岛内向西步行仅 199 m（3 分钟）直接衔接白天鹅宾馆任务群，彻底免除进出沙面折返！",
-            warning: "🚫 文化公园及沙面全岛严禁骑行或停放共享单车，此段纯步行最快。", navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "23", portalOrder: [3, 4, 5, 2, 1, 0],
-          timeWindow: "第 18 站 · 白天鹅宾馆（23.4 进 → 23.1 出）", actionHint: "先南下白鹅潭「23.6 白天鹅宾馆」再绕回北桥「23.1 全景导览」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 448 m", duration: "步行 6 分钟", cost: "免费",
-            title: "23.1 沙面北桥 → 过黄沙大道天桥北行 448m 至「11.2 詹天佑故居」",
-            detail: "从 23.1 出沙面北桥过黄沙大道人行天桥（或地铁黄沙站地下通道）向北步行 448 m 即入恩宁路永庆坊。",
-            warning: "🚫 永庆坊街区内禁骑，请步行。", navModes: ["walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "11", portalOrder: [1, 0, 2, 3, 4, 5],
-          timeWindow: "第 19 站 · 永庆坊（11.2 进 → 11.6 出）", actionHint: "穿过粤剧博物馆与永庆大街收尾于西口「11.6 永庆坊导览图」",
-          transferToNext: {
-            primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["1"], distance: "约 1.5 km", duration: "单车 7 分钟 / 地铁+步行 15 分钟", cost: "¥1.5 / ¥2",
-            title: "11.6 永庆坊西口 → 康王中路骑车 / 1号线「长寿路 D2口 → 陈家祠 E口（09.4）」",
-            detail: "出恩宁路在多宝路/宝华路扫共享单车沿康王中路向北骑行约 7 分钟直达「09.4 荔湾体育馆」；如乘地铁可步行至长寿路站 D2 口乘 1 号线 1 站至陈家祠站 E 口。",
-            metroRoute: {
-              board: "changshoulu_d2",
-              alight: "chenjiaci_e",
-              segments: [
-                { line: "1", from: "changshoulu_d2", to: "chenjiaci_e", stops: 1 }
-              ]
-            },
-            navModes: ["ride", "bus"]
-          }
-        },
-        {
-          refType: "mission", refId: "09", portalOrder: [3, 5, 4, 2, 1, 0],
-          timeWindow: "第 20 站 · 陈家祠（09.4 进 → 09.1 出）", actionHint: "经动感小西关、陈氏书院一路向东收尾于「09.1 陈家祠简介牌（E口）」",
-          transferToNext: {
-            primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["1"], distance: "约 804 m", duration: "单车 4 分钟 / 1 号线 1 站 6 分钟", cost: "¥1.5 / ¥2",
-            title: "09.1 陈家祠 E口 → 1 号线 1 站至「西门口 C口（08.1）」/ 骑车 804m",
-            detail: "在陈家祠 E 口外扫共享单车沿中山七路向东骑 4 分钟直达「08.1 西门瓮城遗址简介」；或直接从陈家祠站 E 口进乘 1 号线东行 1 站到西门口站 C 口出站即到。",
-            metroRoute: {
-              board: "chenjiaci_e",
-              alight: "ximenkou_c",
-              segments: [
-                { line: "1", from: "chenjiaci_e", to: "ximenkou_c", stops: 1 }
-              ]
-            },
-            navModes: ["ride", "bus", "walk"]
-          }
-        },
-        {
-          refType: "mission", refId: "08", portalOrder: [0, 5, 4, 3, 2, 1],
-          timeWindow: "第 21 站 · 光孝寺（08.1 进 → 08.2 出）", actionHint: "北上光孝寺绕祝寿巷后回到中山六路「08.2 伦文叙广场」",
-          transferToNext: {
-            primaryMode: "walk", modeBadges: ["walk", "bike"], metroLines: [], distance: "约 617 m", duration: "步行 8 分钟 / 单车 3 分钟", cost: "免费 / ¥1.5",
-            title: "08.2 伦文叙纪念广场 → 沿人民中路/惠福西路南行 617m 至「04.1 五仙古观」",
-            detail: "过中山六路沿人民中路向南左转入惠福西路骑楼街，步行 8 分钟或骑车 3 分钟即达「04.1 五仙古观」。",
-            navModes: ["walk", "ride"]
-          }
-        },
-        {
-          refType: "mission", refId: "04", portalOrder: [0, 1, 3, 2, 5, 4],
-          timeWindow: "第 22 站 · 五仙古观（04.1 进 → 04.5 出）", actionHint: "自西向东穿过学宫街收尾于东北侧「04.5 学宫街街坊」",
-          transferToNext: {
-            primaryMode: "bike", modeBadges: ["bike", "metro", "taxi"], metroLines: ["2"], distance: "约 1.9 km", duration: "单车 10 分钟 / 打车 7 分钟", cost: "¥1.5 / 约 ¥13",
-            title: "04.5 学宫街 → 骑车 /「公园前站 2号线→火车站换 5号线→小北 A口（10.6）」",
-            detail: "从 04.5 往北出中山五路（或经解放北路/小北路）骑共享单车 10 分钟直达「10.6 越秀公园东门」；若乘地铁可步行至公园前站乘 2 号线（3 站到广州火车站）换 5 号线（1 站到小北站 A 口），出站步行约 520 m 至东门。",
-            metroRoute: {
-              board: "gongyuanqian",
-              transfers: ["gztrain_d1"],
+              board: "taojin_b",
               alight: "xiaobei_a",
               segments: [
-                { line: "2", from: "gongyuanqian", to: "gztrain_d1", stops: 3 },
-                { line: "5", from: "gztrain_d1", to: "xiaobei_a", stops: 1 }
+                { line: "5", from: "taojin_b", to: "xiaobei_a", stops: 1 }
               ]
             },
-            warning: "⚠️ 越秀公园 22:00 闭园！若夜刷请直接去旁边公园前站乘 2 号线向北 3 站跳至终点「24 广州火车站」，跳过 10 号。", navModes: ["ride", "car", "bus"]
+            warning: "⚠️ 越秀公园 06:00–22:00 开放且园内严禁骑行，单车停在东门外再入园！", navModes: ["ride", "bus"]
           }
         },
         {
           refType: "mission", refId: "10", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 23 站 · 广州古城墙（⚠️夜闭｜10.6 进 → 10.1 出）", actionHint: "东门进一路沿着古城墙向西刷下五羊雕像出西门",
+          timeWindow: "周六第 10 站 · 广州古城墙（⚠️日间限定｜10.6 进 → 10.1 出）", actionHint: "东门进一路沿着古城墙向西刷下五羊雕像出西门",
           transferToNext: {
             primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["2"], distance: "约 977 m", duration: "单车 5 分钟 / 2 号线 1 站 5 分钟", cost: "¥1.5 / ¥2",
-            title: "10.1 五羊雕像（越秀公园站 B1口）→ 2 号线 1 站至「广州火车站 D1口（24.6 兰圃）」",
+            title: "10.1 五羊雕像（越秀公园站 B1口）→ 2 号线 1 站 / 骑车至「24.6 广州兰圃（广州火车站 D1口）」",
             detail: "出越秀公园西门沿解放北路向北骑车 5 分钟（977 m）直达「24.6 广州兰圃」；也可进越秀公园站 B1 口乘 2 号线 1 站至广州火车站 D1 口。",
             metroRoute: {
               board: "yuexiupark_b1",
@@ -1533,8 +1380,162 @@ window.GZMD_DATA = {
           }
         },
         {
-          refType: "mission", refId: "24", portalOrder: [5, 4, 3, 2, 1, 0],
-          timeWindow: "第 24 站 · 广州火车站（24.6 进 → 24.1 出 · 全线制霸！）", actionHint: "从兰圃向西收尾于省汽车客运站，旁边就是 2 号线广州火车站（4 站直达 OWCS 赛场！）",
+          refType: "mission", refId: "24", portalOrder: [5, 4, 2, 1, 0, 3],
+          timeWindow: "周六第 11 站 · 广州火车站（24.6 进 → 24.4 出）", actionHint: "从兰圃经火车站广场绕至南侧「24.4 广东艺术中心石头」",
+          transferToNext: {
+            primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["2", "1"], distance: "约 1.9 km", duration: "单车 9 分钟 / 地铁约 16 分钟", cost: "¥1.5 / ¥3",
+            title: "24.4 广东艺术中心 → 沿人民北路南骑 1.9 km / 地铁至「08.6 关帝庙巷（光孝寺）」",
+            detail: "从 24.4 沿人民北路向南骑共享单车约 9 分钟直达 08.6 关帝庙巷；如乘地铁可从广州火车站 D1 口乘 2 号线 3 站到公园前换 1 号线 1 站至西门口站 C 口。",
+            metroRoute: {
+              board: "gztrain_d1",
+              transfers: ["gongyuanqian"],
+              alight: "ximenkou_c",
+              segments: [
+                { line: "2", from: "gztrain_d1", to: "gongyuanqian", stops: 3 },
+                { line: "1", from: "gongyuanqian", to: "ximenkou_c", stops: 1 }
+              ]
+            },
+            navModes: ["ride", "bus"]
+          }
+        },
+        {
+          refType: "mission", refId: "08", portalOrder: [5, 4, 3, 2, 1, 0],
+          timeWindow: "周六第 12 站 · 光孝寺（08.6 进 → 08.1 出）", actionHint: "自北向南穿过祝寿巷收尾于「08.1 西门瓮城遗址（西门口 C口）」",
+          transferToNext: {
+            primaryMode: "metro", modeBadges: ["metro", "bike"], metroLines: ["1"], distance: "约 804 m", duration: "1 号线 1 站 5 分钟 / 单车 4 分钟", cost: "¥2 / ¥1.5",
+            title: "08.1 西门瓮城（西门口站 C口）→ 1 号线 1 站 / 骑车至「09.1 陈家祠 E口」",
+            detail: "从 08.1 旁的西门口站 C 口乘 1 号线 1 站至陈家祠站 E 口（出站 15 m 即 09.1）；或沿中山七路向西骑单车 4 分钟直达。",
+            metroRoute: {
+              board: "ximenkou_c",
+              alight: "chenjiaci_e",
+              segments: [
+                { line: "1", from: "ximenkou_c", to: "chenjiaci_e", stops: 1 }
+              ]
+            },
+            navModes: ["bus", "ride", "walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "09", portalOrder: [0, 1, 2, 4, 5, 3],
+          timeWindow: "周六第 13 站 · 陈家祠（09.1 进 → 09.4 出）", actionHint: "经陈氏书院与动感小西关收尾于西侧「09.4 荔湾体育馆」",
+          transferToNext: {
+            primaryMode: "bike", modeBadges: ["bike", "metro"], metroLines: ["1"], distance: "约 1.5 km", duration: "单车 7 分钟 / 1 号线 1 站+步行 12 分钟", cost: "¥1.5 / ¥2",
+            title: "09.4 荔湾体育馆 → 康王中路骑车南下 / 1 号线「陈家祠 E口 → 长寿路 D2口」至「11.6 永庆坊」",
+            detail: "从荔湾体育馆外沿康王中路向南骑共享单车约 7 分钟直达恩宁路外「11.6 永庆坊导览图」；若乘地铁可乘 1 号线南行 1 站到长寿路站 D2 口步行前往。",
+            metroRoute: {
+              board: "chenjiaci_e",
+              alight: "changshoulu_d2",
+              segments: [
+                { line: "1", from: "chenjiaci_e", to: "changshoulu_d2", stops: 1 }
+              ]
+            },
+            warning: "🚫 永庆坊街区内禁骑，单车请停在恩宁路两侧。", navModes: ["ride", "bus"]
+          }
+        },
+        {
+          refType: "mission", refId: "11", portalOrder: [5, 4, 3, 2, 0, 1],
+          timeWindow: "周六第 14 站 · 永庆坊（11.6 进 → 11.2 出）", actionHint: "自西向东穿过永庆大街与粤剧博物馆收尾于「11.2 詹天佑故居」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 448 m", duration: "步行 6 分钟", cost: "免费",
+            title: "11.2 詹天佑故居 → 过黄沙大道天桥南行 448m 至「23.1 沙面北桥（白天鹅宾馆）」",
+            detail: "出恩宁路向南经黄沙大道人行天桥（或黄沙地铁站地下通道）过桥即到沙面岛北口「23.1 荔湾西关景区全景导览」。",
+            warning: "🚫 沙面全岛严禁骑行或停放共享单车，此段纯步行。", navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "23", portalOrder: [0, 1, 2, 5, 4, 3],
+          timeWindow: "周六第 15 站 · 白天鹅宾馆（23.1 进 → 23.4 出）", actionHint: "先下白鹅潭「23.6 白天鹅宾馆」再绕东至「23.4 沙面」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 199 m", duration: "步行 3 分钟", cost: "免费",
+            title: "23.4 沙面 → 沿沙面岛主街东行 199m 无缝衔接「12.1 友好园 @Shamian」",
+            detail: "顺沙面岛向东步行仅 199 m（3 分钟）即接上十三行博物馆组，免除进出沙面折返！",
+            warning: "🚫 沙面与文化公园全园禁骑，纯步行最快。", navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "12", portalOrder: [0, 1, 2, 3, 4, 5],
+          timeWindow: "周六第 16 站 · 广州十三行博物馆（12.1 进 → 12.6 出）", actionHint: "自西向东穿过文化公园收尾于东门「12.6 十三行科技文化中心浮雕」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 151 m", duration: "步行 2 分钟", cost: "免费",
+            title: "12.6 十三行浮雕 → 过人民桥下东行 151m 即达「22.1 南方大厦」",
+            detail: "沿西堤二马路向东穿过人民桥下仅 151 m（2 分钟）即达「22.1 南方大厦」。",
+            navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "22", portalOrder: [0, 1, 2, 3, 4, 5],
+          timeWindow: "周六第 17 站 · 爱群大厦（22.1 进 → 22.6 出）", actionHint: "沿沿江西路骑楼街向东一路刷至「22.6 东亚酒店旧址」",
+          transferToNext: {
+            primaryMode: "bike", modeBadges: ["bike", "walk"], metroLines: [], distance: "约 1.1 km", duration: "单车 5 分钟 / 步行 13 分钟", cost: "¥1.5 / 免费",
+            title: "22.6 东亚酒店旧址 → 沿解放南路/人民南路北上 1.1 km 至「04.1 五仙古观」",
+            detail: "从爱群大厦东侧北上长堤大马路→解放南路或人民南路骑共享单车约 5 分钟（步行 13 分钟）直达惠福西路「04.1 五仙古观」。",
+            navModes: ["ride", "walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "04", portalOrder: [0, 1, 2, 3, 4, 5],
+          timeWindow: "周六第 18 站 · 五仙古观（04.1 进 → 04.6 出 · 周六收工！）", actionHint: "自西向东收尾于「04.6 惠福路口袋公园」（紧邻公园前/海珠广场酒店区，可先休息或吃宵夜等周日 00:00！）",
+          nightCutoff: true,
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk", "bike"], metroLines: [], distance: "约 647 m", duration: "步行 8 分钟 / 单车 3 分钟", cost: "免费",
+            title: "🌙 周日 00:00 零点开牌启动：04.6 / 酒店 → 步行至「06.1 海珠广场」",
+            detail: "周六完成前 18 个后务必停下，等周日 00:00 确认 Scanner 进入 12/6 活动窗，再从海珠广场/公园前酒店（或 04.6 惠福路口袋公园向南步行 647 m）起刷最后 6 个！以下 6 个全部 24h 室外可刷且总间距仅 1.1 km，纯步行/单车无需坐地铁。",
+            warning: "⏰ 注意卡点：最后 6 个任务必须在周日 00:00 后 Hack，才能点亮 12/6 Mission Day 奖牌！", navModes: ["walk", "ride"]
+          }
+        },
+        {
+          refType: "mission", refId: "06", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 00:00 夜刷第 1/6 · 海珠广场（06.1 进 → 06.6 出）", actionHint: "24h 室外平地亮灯 · 西向东穿过海珠广场",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk", "bike"], metroLines: [], distance: "约 190 m", duration: "步行 3 分钟", cost: "免费",
+            title: "06.6 肇庆会馆遗址 → 沿江中路东行 190m 即达「05.1 中国人民银行旧址」",
+            detail: "沿着珠江边平地步道向东步行仅 190 m（3 分钟）即达天字码头起点。",
+            navModes: ["walk", "ride"]
+          }
+        },
+        {
+          refType: "mission", refId: "05", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 00:20 夜刷第 2/6 · 天字码头（05.1 进 → 05.6 出）", actionHint: "24h 室外平地 · 沿北京南路北上至「05.6 太平沙牌坊」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 387 m", duration: "步行 5 分钟", cost: "免费",
+            title: "05.6 太平沙牌坊 → 北京路南段北行 387m 至「02.1 廖承志旧址」",
+            detail: "沿北京路南段向北穿过万福路/文明路步行 5 分钟即转入惠福东路大佛寺。",
+            warning: "🚫 惠福东路与北京路属禁骑/禁停核心区，纯步行更顺。", navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "02", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 00:40 夜刷第 3/6 · 大佛寺（02.1 进 → 02.6 出）", actionHint: "24h 室外骑楼 · 绕寺外街道至北侧「02.6 大佛寺殿堂」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 151 m", duration: "步行 2 分钟", cost: "免费",
+            title: "02.6 大佛寺殿堂 → 转出西湖路 151m 即达「03.1 北京路步行街」",
+            detail: "仅 151 m 步行 2 分钟即无缝切入北京路步行街中段，凌晨零游客干扰。",
+            warning: "🚫 北京路步行街禁骑。", navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "03", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 01:00 夜刷第 4/6 · 北京路古道遗址（03.1 进 → 03.6 出）", actionHint: "24h 室外步行街 · 自南向北刷至「03.6 北京路北端」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk"], metroLines: [], distance: "约 201 m", duration: "步行 3 分钟", cost: "免费",
+            title: "03.6 北京路北端 → 右转中山四路东行 201m 至「01.1 南越王宫博物馆」",
+            detail: "右转进入中山四路平地人行道仅走 201 m（3 分钟）即开始南越王宫外围点。",
+            navModes: ["walk"]
+          }
+        },
+        {
+          refType: "mission", refId: "01", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 01:20 夜刷第 5/6 · 南越王博物院（01.1 进 → 01.6 出）", actionHint: "24h 室外街道点 · 沿中山四路东行至「01.6 农讲所」",
+          transferToNext: {
+            primaryMode: "walk", modeBadges: ["walk", "bike"], metroLines: [], distance: "约 208 m", duration: "步行 3 分钟", cost: "免费",
+            title: "01.6 农讲所 → 过越秀中路路口东行 208m 至「07.1 东平大押」",
+            detail: "穿过德政北/越秀中路路口仅 208 m 即进入最后一个任务（全部外围街道点，夜间无需进图书馆院内）。",
+            navModes: ["walk", "ride"]
+          }
+        },
+        {
+          refType: "mission", refId: "07", portalOrder: [0, 1, 2, 3, 4, 5], nightBatch: true,
+          timeWindow: "周日 01:45 夜刷第 6/6 · 广东贡院明远楼旧址（24/24 全制霸 + 开牌！）", actionHint: "🎉 6/6 开牌 & 24/24 制霸双达成！步行/骑车回公园前/海珠广场酒店睡饱，上午 2 号线 6 站直达 OWCS 赛场！",
           transferToNext: null
         }
       ]
