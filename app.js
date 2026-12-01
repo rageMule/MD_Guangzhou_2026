@@ -127,6 +127,20 @@
     );
   }
 
+  function getOrderedPortals(step) {
+    const m = DATA.MISSIONS[step.refId];
+    if (!m) return [];
+    const order =
+      Array.isArray(step.portalOrder) && step.portalOrder.length === m.portals.length
+        ? step.portalOrder
+        : m.portals.map((_, i) => i);
+    return order.map((origIdx, seqIdx) => ({
+      portal: m.portals[origIdx],
+      origIdx: origIdx,
+      seqIdx: seqIdx
+    }));
+  }
+
   function getStepEntity(step) {
     if (step.refType === "venue") {
       return DATA.VENUES[step.refId];
@@ -138,8 +152,9 @@
     if (step.refType === "venue") {
       return DATA.VENUES[step.refId].gcj;
     }
-    const m = DATA.MISSIONS[step.refId];
-    return preferEnd ? m.portals[m.portals.length - 1].gcj : m.portals[0].gcj;
+    const ordered = getOrderedPortals(step);
+    const item = preferEnd ? ordered[ordered.length - 1] : ordered[0];
+    return item.portal.gcj;
   }
 
   function getStepAnchorName(step, preferEnd) {
@@ -147,8 +162,9 @@
       return DATA.VENUES[step.refId].shortName || DATA.VENUES[step.refId].name;
     }
     const m = DATA.MISSIONS[step.refId];
-    const p = preferEnd ? m.portals[m.portals.length - 1] : m.portals[0];
-    return m.name + " · " + p.name;
+    const ordered = getOrderedPortals(step);
+    const item = preferEnd ? ordered[ordered.length - 1] : ordered[0];
+    return m.name + " · " + m.id + "." + (item.origIdx + 1) + " " + item.portal.name;
   }
 
   // --- Persistence ---
@@ -362,7 +378,9 @@
         seenMissionIds[m.id] = true;
         const dimmed = state.nightOnly && !m.nightOk;
 
-        const latlngs = m.portals.map((p) => p.gcj);
+        const ordered = getOrderedPortals(step);
+        const entryItem = ordered[0];
+        const latlngs = ordered.map((x) => x.portal.gcj);
         latlngs.forEach((pt) => boundsPoints.push(pt));
 
         // Mission polyline
@@ -372,7 +390,7 @@
           opacity: dimmed ? 0.28 : 0.9
         }).addTo(layerMissions);
 
-        // Numbered mission badge at first portal
+        // Numbered mission badge at actual entry portal
         const badgeIcon = L.divIcon({
           className: "",
           html:
@@ -387,7 +405,7 @@
           iconAnchor: [14, 14]
         });
 
-        const badgeMarker = L.marker(m.portals[0].gcj, { icon: badgeIcon }).addTo(layerMissions);
+        const badgeMarker = L.marker(entryItem.portal.gcj, { icon: badgeIcon }).addTo(layerMissions);
         badgeMarker.bindPopup(
           "<strong>" +
             escapeHtml(m.id + " · " + m.name) +
@@ -395,12 +413,15 @@
             "<small>" +
             escapeHtml(m.officialName) +
             "</small><br/>" +
+            "<small>入口：" +
+            escapeHtml(m.id + "." + (entryItem.origIdx + 1) + " " + entryItem.portal.name) +
+            "</small><br/>" +
             "<small>" +
             escapeHtml(m.metro) +
             "</small><br/>" +
             '<a href="' +
-            amapMarkerUrl(m.portals[0].gcj[0], m.portals[0].gcj[1], m.name) +
-            '" target="_blank" rel="noopener">高德起点导航 ↗</a>'
+            amapMarkerUrl(entryItem.portal.gcj[0], entryItem.portal.gcj[1], m.name + " 入口") +
+            '" target="_blank" rel="noopener">高德入口导航 ↗</a>'
         );
         badgeMarker.on("click", () => {
           const cardEl = document.getElementById("card-" + stepIdx);
@@ -411,7 +432,9 @@
 
         // Individual portal circles
         if (state.showPortals && !dimmed) {
-          m.portals.forEach((p, pIdx) => {
+          ordered.forEach((item) => {
+            const p = item.portal;
+            const pIdx = item.origIdx;
             const done = !!state.checkedPortals[m.id + "-" + pIdx];
             const circle = L.circleMarker(p.gcj, {
               radius: 5.5,
@@ -426,7 +449,7 @@
                 escapeHtml(m.id + "." + (pIdx + 1) + " " + p.name) +
                 "</strong><br/>" +
                 "<small>" +
-                escapeHtml(m.name) +
+                escapeHtml(m.name + " · 推荐第 " + (item.seqIdx + 1) + "/6 站") +
                 "</small><br/>" +
                 '<a href="' +
                 amapMarkerUrl(p.gcj[0], p.gcj[1], p.name) +
@@ -845,9 +868,22 @@
       })
       .join("");
 
-    const portalsHtml = m.portals
-      .map((p, pIdx) => {
+    const ordered = getOrderedPortals(step);
+    const entryItem = ordered[0];
+    const exitItem = ordered[ordered.length - 1];
+    const orderSummary = ordered.map((x) => m.id + "." + (x.origIdx + 1)).join(" → ");
+
+    const portalsHtml = ordered
+      .map((item) => {
+        const p = item.portal;
+        const pIdx = item.origIdx;
         const checked = !!state.checkedPortals[m.id + "-" + pIdx];
+        const endBadge =
+          item.seqIdx === 0
+            ? '<span class="portal-end-tag entry">入口</span>'
+            : item.seqIdx === ordered.length - 1
+            ? '<span class="portal-end-tag exit">出口</span>'
+            : "";
         return (
           '<li class="portal-item' +
           (checked ? " checked" : "") +
@@ -863,10 +899,9 @@
           '<span class="portal-name" title="' +
           escapeHtml(p.name) +
           '">' +
-          (pIdx + 1) +
-          ". " +
-          escapeHtml(p.name) +
+          escapeHtml(m.id + "." + (pIdx + 1) + " " + p.name) +
           "</span>" +
+          endBadge +
           "</label>" +
           '<div class="portal-links">' +
           '<a class="btn btn-sm" href="' +
@@ -943,14 +978,24 @@
       '<div class="meta-box"><strong>🚲 骑行提示：</strong>' +
       escapeHtml(m.bikeNote) +
       "</div>" +
+      '<div class="meta-box"><strong>🧭 推荐刷点顺序：</strong>' +
+      escapeHtml(
+        orderSummary +
+          "（入口 " +
+          entryItem.portal.name +
+          " → 出口 " +
+          exitItem.portal.name +
+          "；MD 任务均为任意顺序，按此走零绕行）"
+      ) +
+      "</div>" +
       "</div>" +
       '<div class="step-actions">' +
       '<a class="btn btn-sm" href="' +
-      amapMarkerUrl(m.portals[0].gcj[0], m.portals[0].gcj[1], m.name + " 起点") +
-      '" target="_blank" rel="noopener">高德起点定位 ↗</a>' +
+      amapMarkerUrl(entryItem.portal.gcj[0], entryItem.portal.gcj[1], m.name + " 入口") +
+      '" target="_blank" rel="noopener">高德入口定位 ↗</a>' +
       '<a class="btn btn-sm" href="' +
-      intelUrl(m.portals[0].wgs[0], m.portals[0].wgs[1]) +
-      '" target="_blank" rel="noopener">Intel 首点 ↗</a>' +
+      intelUrl(entryItem.portal.wgs[0], entryItem.portal.wgs[1]) +
+      '" target="_blank" rel="noopener">Intel 入口 ↗</a>' +
       '<button class="btn btn-sm btn-primary" data-complete-mission="' +
       escapeHtml(m.id) +
       '" type="button">' +
