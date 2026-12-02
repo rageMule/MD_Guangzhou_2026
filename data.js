@@ -20,11 +20,67 @@ window.GZMD_DATA = {
       merchNote: "官方周边预售截止 11月30日 21:00"
     },
     ifs: {
-      date: "2026年12月5日（周六 全天）",
+      date: "2026年12月5日（周六 15:00 开始）",
       bannerName: "Shayuan Memory 2612（沙园纪念牌）",
       detail: "6 任务任意顺序、约 1.3 km 步行，位于海珠区沙园/T.I.T 文创园周边，可顺路在 PENTA Coffee 完成周边领取与线下交流。",
       eventUrl: "https://globalresonator.com/ifs/event/?e=30411",
       bannerUrl: "https://bannergress.com/banner/shayuan-memory-2612-0b6d"
+    }
+  },
+
+  IFS: {
+    title: "2026年12月 广州 IFS（海珠沙园）",
+    startTime: "2026年12月5日（周六）15:00",
+    location: "广州市海珠区 PENTA Coffee（T.I.T 文创园）",
+    metro: "广州地铁 8 号线 / 广佛线 沙园站",
+    eventUrl: "https://globalresonator.com/ifs/event/?e=30411",
+    rsvpUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeZehg1s-iD5gEBNK6rbObQ3VktCO04wQqj4IgUhu9P50FfmA/viewform?embedded=true&entry.1713568541=Haizhu+District%2C+Guangzhou%2C+China+-+December+2026",
+    bannerUrl: "https://bannergress.com/banner/shayuan-memory-2612-0b6d",
+    bannerName: "shayuan-memory",
+    newRule: "除线下签到（找工作人员）及线上填表外，必须在活动时间内 Hack 集合 Portal（TiT 555人文创新宣传）或任一解密 Portal 获得 IFS Media 才能获得计数；结束后签退需确认 AP 增量 ≥ 10,000。",
+    schedule: [
+      { time: "15:00", text: "活动开始，找现场工作人员签到并填表记录数据（视情况可能提前开放），当场组织 MD 周边的领取及贩售" },
+      { time: "16:00", text: "组织合照（视实际情况调整）" },
+      { time: "17:00", text: "补仓 Portal「花城往事」激活，90 分钟内首次 Hack 可获额外奖励" },
+      { time: "结束后", text: "自行提交数据签退，并确认 AP 增量达到 10,000" }
+    ],
+    points: {
+      metro: {
+        id: "ifs_metro",
+        icon: "🚇",
+        name: "沙园站（8号线 / 广佛线）",
+        shortName: "沙园站 8/广佛",
+        gcj: [23.090800, 113.260200],
+        note: "乘地铁 8 号线或广佛线至沙园站，向南沿工业大道北步行/骑行约 700m 进 T.I.T 文创园。"
+      },
+      checkin: {
+        id: "ifs_checkin",
+        icon: "☕",
+        name: "PENTA Coffee（T.I.T 文创园 · IFS 签到）",
+        shortName: "PENTA Coffee 签到",
+        gcj: [23.084600, 113.260200],
+        note: "15:00 现场找工作人员签到填表，同期领取/贩售 MD 周边。"
+      },
+      meet: {
+        id: "ifs_meet",
+        icon: "📍",
+        name: "TiT 555人文创新宣传（IFS 集合 Portal）",
+        shortName: "集合Po · TiT 555",
+        wgs: [23.085986, 113.256745],
+        gcj: [23.083288, 113.262068],
+        intelUrl: "https://intel.ingress.com/?pll=23.085986,113.256745",
+        note: "⚠️ 新规必刷：活动时间内 Hack 本集合 Portal 或任一解密 Portal 获得 IFS Media 才能获得计数！"
+      },
+      restock: {
+        id: "ifs_restock",
+        icon: "🏖️",
+        name: "花城往事（IFS 补仓 Portal）",
+        shortName: "补仓Po · 花城往事",
+        wgs: [23.086495, 113.258545],
+        gcj: [23.083798, 113.263868],
+        intelUrl: "https://intel.ingress.com/?pll=23.086495,113.258545",
+        note: "17:00 激活！90 分钟内首次 Hack 可获得额外奖励（距集合 Po 约 193m）。"
+      }
     }
   },
 
@@ -1565,13 +1621,14 @@ window.GZMD_DATA = {
           ]
         },
         {
-          phase: "DAY 2 · 周六全天（12月5日）",
-          title: "睡到自然醒 + 可选海珠区 IFS & PENTA Coffee 签到领周边",
-          badge: "自由逛吃 / IFS",
+          phase: "DAY 2 · 周六下午（12月5日 15:00 开始）",
+          title: "海珠区沙园 IFS × PENTA Coffee 签到领 MD 周边",
+          badge: "IFS / 领周边",
           items: [
-            { time: "14:00 – 18:00", text: "乘地铁 2 号线（海珠广场/公园前）→ 昌岗换 8 号线 → 沙园站（约 22 分钟）。前往 T.I.T 文创园 PENTA Coffee 领取第一批 MD 周边 & 线下面基（周六来搞定，周日就能 100% 专注看比赛！）。" },
-            { time: "全天可选", text: "沙园站周边同步举办 12月 Ingress First Saturday（IFS），有一套 6 任务 1.3 km 的「Shayuan Memory 2612」纪念牌，步行 30–40 分钟即可顺带刷完。" },
-            { time: "22:00 前", text: "回老城区吃早茶/煲仔饭后早点回酒店小睡 1–2 小时，为周日 00:00 夜刷蓄力。" }
+            { time: "14:00 – 15:00", text: "乘地铁 2 号线（海珠广场/公园前）→ 昌岗换 8 号线 → 沙园站（约 22 分钟），步行进 T.I.T 文创园 PENTA Coffee（14:00 起可领第一批 MD 周边；15:00 IFS 正式开始，找现场工作人员签到并填写表单，可能提前开放签到）。" },
+            { time: "15:00 – 17:00", text: "⚠️ 新规必做：在活动时间内 Hack 集合 Portal「TiT 555人文创新宣传」或任一解密 Portal 获得 IFS Media 才能计数！16:00 组织合照（视现场调整），期间可顺便刷 6 任务 1.3 km 纪念任务「shayuan-memory」。" },
+            { time: "17:00 – 18:30", text: "17:00 补仓 Portal「花城往事」激活（90 分钟内首次 Hack 获额外奖励）。结束前确认 AP 增量 ≥ 10,000 并自行提交数据签退。" },
+            { time: "22:00 前", text: "回老城区吃晚饭/宵夜，小睡蓄力准备周日 00:00 夜刷 MD。" }
           ]
         },
         {

@@ -36,7 +36,15 @@
             <ul>
               <li><strong>奖牌门槛</strong>：2026.12.06 当天在 Ingress Scanner 内完成 <strong>任意 6 个</strong> 官方任务即可获得 Mission Day 奖牌（全城 12 历史风韵 + 12 现代风尚，搜索 <code>MD 2026: 广州，...</code>）。</li>
               <li><strong>线下签到 & 周边领取</strong>：<strong>PENTA Coffee（T.I.T 文创园店）</strong>，海珠区工业大道北 132 号之二十一栋（8号线/广佛线 <strong>沙园站</strong>）。第一批：12/5（周六）14:00–18:00；第二批：12/6（周日）11:00–18:00（支持凭付款截图+Agent ID代领）。</li>
-              <li><strong>周六 Ingress First Saturday（12/5）</strong>：沙园站周边同步举办，包含 6 任务 1.3 km 纪念牌「Shayuan Memory 2612」，周六下午拿周边顺路即可刷完。</li>
+              <li><strong>周六 Ingress First Saturday（12/5 15:00 开始）</strong>：沙园站 → T.I.T 文创园 <strong>PENTA Coffee</strong>（15:00 现场签到填表+MD 周边领取贩售 · 16:00 合照 · 17:00 补仓 Po 激活 90 分钟额外奖励 · 需确认 AP 增量 ≥ 10,000）。⚠️ <strong>新规</strong>：除线下签到和线上填表外，必须在活动时间内 Hack 集合 Portal「TiT 555人文创新宣传」或任一解密 Po 拿到 IFS Media 才计数！
+                <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:8px;font-weight:700;">
+                  <a href="https://globalresonator.com/ifs/event/?e=30411" target="_blank" rel="noopener">IFS 活动页面 ↗</a>
+                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZehg1s-iD5gEBNK6rbObQ3VktCO04wQqj4IgUhu9P50FfmA/viewform?embedded=true&entry.1713568541=Haizhu+District%2C+Guangzhou%2C+China+-+December+2026" target="_blank" rel="noopener">RSVP 预报名 ↗</a>
+                  <a href="https://intel.ingress.com/?pll=23.085986,113.256745" target="_blank" rel="noopener">集合Po Intel ↗</a>
+                  <a href="https://intel.ingress.com/?pll=23.086495,113.258545" target="_blank" rel="noopener">补仓Po Intel ↗</a>
+                  <a href="https://bannergress.com/banner/shayuan-memory-2612-0b6d" target="_blank" rel="noopener">纪念任务 shayuan-memory ↗</a>
+                </div>
+              </li>
             </ul>
           </div>
         </details>
@@ -87,6 +95,7 @@
       <div class="map-header">
         <h2>🗺️ 高德地图（GCJ-02 实景路网）· 路线与交通转场图</h2>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <button class="btn btn-sm btn-ifs" id="btn-focus-ifs">🟣 聚焦沙园 IFS</button>
           <button class="btn btn-sm" id="btn-locate">◎ 定位到我</button>
           <button class="btn btn-sm" id="btn-fit-route">⤢ 适配当前路线</button>
         </div>
@@ -108,6 +117,10 @@
         <label class="map-toggle map-toggle-food">
           <input type="checkbox" id="chk-show-shops" checked />
           🍜 显示老广美食 (503)
+        </label>
+        <label class="map-toggle map-toggle-ifs">
+          <input type="checkbox" id="chk-show-ifs" checked />
+          🟣 显示周六 IFS 点位 (12.05 15:00)
         </label>
         <label class="map-toggle" id="wrap-night-filter" style="display:none;">
           <input type="checkbox" id="chk-night-only" />
@@ -141,6 +154,7 @@
         <span class="legend-item"><span class="line-swatch line-taxi"></span>🚕 打车/机场高速</span>
         <span class="legend-item"><span class="line-swatch line-portal"></span>任务内 Portal 连线</span>
         <span class="legend-item"><span class="dot-food"></span>🍜 老广美食 (点击看人均/营业时间/大众点评)</span>
+        <span class="legend-item"><span class="dot-ifs"></span>🟣 周六 IFS 活动点位（集合/补仓 Po）</span>
       </div>
     </section>
 
@@ -169,6 +183,8 @@
         <a href="https://surl.amap.com/CsFEkdUQ6hE" target="_blank" rel="noopener">官方高德点位合集 ↗</a>
         <a href="https://www.google.com/maps/d/u/0/view?mid=1RnHmkGn6-j7n-jO4w8vLRRngPvoRQRY" target="_blank" rel="noopener">Google My Maps ↗</a>
         <a href="https://bannergress.com/banner/shayuan-memory-2612-0b6d" target="_blank" rel="noopener">周六沙园 IFS Banner ↗</a>
+        <a href="https://globalresonator.com/ifs/event/?e=30411" target="_blank" rel="noopener">周六 IFS 活动页 ↗</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeZehg1s-iD5gEBNK6rbObQ3VktCO04wQqj4IgUhu9P50FfmA/viewform?embedded=true&entry.1713568541=Haizhu+District%2C+Guangzhou%2C+China+-+December+2026" target="_blank" rel="noopener">IFS RSVP 预报名 ↗</a>
       </div>
     </footer>
   </div>

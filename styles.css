@@ -432,6 +432,23 @@ details.info-drawer ul {
   color: #9a3412;
 }
 
+.map-toggle-ifs {
+  background: #f5f3ff;
+  border-color: #7c3aed;
+  color: #5b21b6;
+}
+
+.btn-ifs {
+  background: #7c3aed;
+  border-color: #5b21b6;
+  color: #ffffff;
+}
+
+.btn-ifs:hover {
+  background: #6d28d9;
+  color: #ffffff;
+}
+
 .shop-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -608,6 +625,74 @@ details.info-drawer ul {
   border: 1.5px solid #ffffff;
   box-shadow: 0 0 0 1px #ea580c;
   display: inline-block;
+}
+
+.dot-ifs {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #7c3aed;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px #5b21b6;
+  display: inline-block;
+}
+
+.gz-ifs-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #4c1d95;
+  color: #f5f3ff;
+  border: 2px solid #c4b5fd;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(76, 29, 149, 0.35);
+}
+
+.gz-ifs-marker.is-restock {
+  background: #0f766e;
+  border-color: #99f6e4;
+  color: #f0fdfa;
+}
+
+.gz-ifs-marker.is-metro {
+  background: #ffffff;
+  color: #5b21b6;
+  border-color: #7c3aed;
+}
+
+.ifs-popup {
+  font-size: 12.5px;
+  line-height: 1.45;
+  min-width: 220px;
+  max-width: 280px;
+}
+
+.ifs-popup-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #4c1d95;
+  margin-bottom: 4px;
+}
+
+.ifs-popup-rule {
+  background: #f5f3ff;
+  border-left: 3px solid #7c3aed;
+  padding: 4px 7px;
+  margin: 5px 0;
+  border-radius: 0 4px 4px 0;
+  color: #3b0764;
+  font-size: 11.5px;
+}
+
+.ifs-popup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .shop-popup {

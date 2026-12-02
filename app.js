@@ -26,6 +26,7 @@
     showTransfers: true,
     showVenues: true,
     showShops: true,
+    showIfs: true,
     shopCat: "ALL",
     shopHighScoreOnly: false,
     nightOnly: false
@@ -36,9 +37,11 @@
   let layerTransfers = null;
   let layerVenues = null;
   let layerShops = null;
+  let layerIfs = null;
   let shopsRenderer = null;
   let layerUserLoc = null;
   let activeRouteBounds = null;
+  let ifsMeetMarker = null;
 
   // --- Coordinate & URL Helpers ---
   function haversineMeters(a, b) {
@@ -285,8 +288,133 @@
     layerShops = L.layerGroup().addTo(map);
     layerTransfers = L.layerGroup().addTo(map);
     layerMissions = L.layerGroup().addTo(map);
+    layerIfs = L.layerGroup().addTo(map);
     layerVenues = L.layerGroup().addTo(map);
     layerUserLoc = L.layerGroup().addTo(map);
+  }
+
+  function buildIfsPopupHtml(pt, isPortal) {
+    const ifs = DATA.IFS;
+    const schedHtml = ifs.schedule
+      .map((item) => "<div><b>" + escapeHtml(item.time) + "</b> " + escapeHtml(item.text) + "</div>")
+      .join("");
+    let links =
+      '<a class="btn btn-sm" href="' +
+      amapMarkerUrl(pt.gcj[0], pt.gcj[1], pt.name) +
+      '" target="_blank" rel="noopener">高德点位 ↗</a>';
+    if (pt.intelUrl) {
+      links +=
+        '<a class="btn btn-sm" href="' +
+        escapeHtml(pt.intelUrl) +
+        '" target="_blank" rel="noopener">Intel ↗</a>';
+    }
+    links +=
+      '<a class="btn btn-sm" href="' +
+      escapeHtml(ifs.eventUrl) +
+      '" target="_blank" rel="noopener">活动页面 ↗</a>' +
+      '<a class="btn btn-sm" href="' +
+      escapeHtml(ifs.rsvpUrl) +
+      '" target="_blank" rel="noopener">RSVP 报名 ↗</a>' +
+      '<a class="btn btn-sm" href="' +
+      escapeHtml(ifs.bannerUrl) +
+      '" target="_blank" rel="noopener">纪念任务 ↗</a>';
+
+    return (
+      '<div class="ifs-popup">' +
+      '<div class="ifs-popup-title">' +
+      escapeHtml(pt.icon + " " + pt.name) +
+      "</div>" +
+      "<div><small>🕒 " +
+      escapeHtml(ifs.startTime + " · " + ifs.metro) +
+      "</small></div>" +
+      '<div style="margin-top:4px;">' +
+      escapeHtml(pt.note) +
+      "</div>" +
+      (isPortal
+        ? '<div class="ifs-popup-rule">' +
+          escapeHtml(ifs.newRule) +
+          '<div style="margin-top:4px;">' +
+          schedHtml +
+          "</div></div>"
+        : "") +
+      '<div class="ifs-popup-links">' +
+      links +
+      "</div>" +
+      "</div>"
+    );
+  }
+
+  function renderIfs() {
+    if (!map || !layerIfs) return;
+    layerIfs.clearLayers();
+    ifsMeetMarker = null;
+
+    const ifs = DATA.IFS;
+    if (!state.showIfs || !ifs || !ifs.points) return;
+
+    const pts = ifs.points;
+    const walkChain = [
+      { from: pts.metro, to: pts.checkin, label: "沙园站 → PENTA Coffee" },
+      { from: pts.checkin, to: pts.meet, label: "PENTA Coffee → 集合 Po" },
+      { from: pts.meet, to: pts.restock, label: "集合 Po → 补仓 Po" }
+    ];
+
+    walkChain.forEach((seg) => {
+      const dist = haversineMeters(seg.from.gcj, seg.to.gcj);
+      L.polyline([seg.from.gcj, seg.to.gcj], {
+        color: "#7c3aed",
+        weight: 3,
+        dashArray: "4 6",
+        opacity: 0.9
+      })
+        .addTo(layerIfs)
+        .bindTooltip(escapeHtml("🚶 " + seg.label + "（约 " + dist + "m）"), {
+          sticky: true,
+          className: "transfer-tooltip"
+        });
+    });
+
+    const markersSpec = [
+      { pt: pts.metro, cls: "is-metro", isPortal: false, anchor: [42, 10] },
+      { pt: pts.meet, cls: "", isPortal: true, anchor: [46, 12], saveMeet: true },
+      { pt: pts.restock, cls: "is-restock", isPortal: true, anchor: [46, 12] }
+    ];
+    if (!state.showVenues) {
+      markersSpec.push({ pt: pts.checkin, cls: "", isPortal: false, anchor: [48, 12] });
+    }
+
+    markersSpec.forEach((spec) => {
+      const icon = L.divIcon({
+        className: "",
+        html:
+          '<div class="gz-ifs-marker ' +
+          spec.cls +
+          '">' +
+          escapeHtml(spec.pt.icon + " " + spec.pt.shortName) +
+          "</div>",
+        iconSize: null,
+        iconAnchor: spec.anchor
+      });
+      const marker = L.marker(spec.pt.gcj, { icon: icon })
+        .addTo(layerIfs)
+        .bindPopup(() => buildIfsPopupHtml(spec.pt, spec.isPortal));
+      if (spec.saveMeet) ifsMeetMarker = marker;
+    });
+  }
+
+  function focusIfs() {
+    if (!map || !DATA.IFS || !DATA.IFS.points) return;
+    if (!state.showIfs) {
+      state.showIfs = true;
+      const chk = document.getElementById("chk-show-ifs");
+      if (chk) chk.checked = true;
+      renderIfs();
+    }
+    const pts = Object.values(DATA.IFS.points).map((p) => p.gcj);
+    map.fitBounds(L.latLngBounds(pts), { padding: [55, 55], maxZoom: 16 });
+    if (ifsMeetMarker) {
+      ifsMeetMarker.openPopup();
+    }
   }
 
   const MAIN_SHOP_CATS = new Set(["粤菜", "小吃快餐", "甜品糖水", "面粥粉面", "火锅烧烤", "咖啡"]);
@@ -1404,10 +1532,15 @@
     document.getElementById("chk-show-venues").addEventListener("change", (e) => {
       state.showVenues = e.target.checked;
       renderMap();
+      renderIfs();
     });
     document.getElementById("chk-show-shops").addEventListener("change", (e) => {
       state.showShops = e.target.checked;
       renderShops();
+    });
+    document.getElementById("chk-show-ifs").addEventListener("change", (e) => {
+      state.showIfs = e.target.checked;
+      renderIfs();
     });
     document.querySelectorAll(".shop-cat-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1427,6 +1560,10 @@
     });
 
     document.getElementById("btn-fit-route").addEventListener("click", () => fitActiveRoute(false));
+    document.getElementById("btn-focus-ifs").addEventListener("click", () => {
+      focusIfs();
+      document.getElementById("map-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
     document.getElementById("btn-focus-gym-airport").addEventListener("click", () => {
       focusGymToAirport();
       document.getElementById("map-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1497,6 +1634,7 @@
     initMap();
     wireControls();
     renderShops();
+    renderIfs();
     renderAll(true);
   });
 })();
